@@ -19,8 +19,8 @@
 ### Target Penyuntingan Aktif (Branch `revisi/bab-1-3`)
 | File | Cakupan | Status |
 | :--- | :--- | :--- |
-| `hasil_revisi/02_Bab1_Pendahuluan_Revisi.md` | Bab I Pendahuluan (1.1–1.6) | **Fase 2 Selesai** (Menunggu Konfirmasi Lanjut ke Bab II) |
-| `hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md` | Bab II Landasan Teori (2.1–2.6) | Revisi Substansi Fase 1 Selesai (Antrean Fase 2) |
+| `hasil_revisi/02_Bab1_Pendahuluan_Revisi.md` | Bab I Pendahuluan (1.1–1.6) | **Fase 2 Selesai (Committed: `08e4f92`)** |
+| `hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md` | Bab II Landasan Teori (2.1–2.6) | **Fase 2 Selesai** (Menunggu Konfirmasi Lanjut ke Bab III) |
 | `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` | Bab III Metodologi Penelitian (3.1–3.3.6 + 5 blok SQL) | Revisi Substansi Fase 1 Selesai (Antrean Fase 2) |
 | `hasil_revisi/05_Daftar_Pustaka_Revisi.md` | Daftar Pustaka (13 entri APA 7th ID) | Belum Diubah (Menunggu Fase 4) |
 
@@ -56,7 +56,7 @@
 | :---: | :--- | :---: | :--- |
 | **Fase 0** | Repo Auto-Discovery, Git Check & Glosarium | **SELESAI** | Branch `revisi/bab-1-3` aktif; Glosarium & APA 7th ID terkunci. |
 | **Fase 1** | Audit Kelayakan Rancangan (`simulasi-dosen-penguji`) + Revisi Substansi Bab I–III | **SELESAI (Committed: `e900222`)** | Seluruh temuan K-1..K-3, M-1..M-4, dan m-1..m-3 diterapkan dan di-commit lokal di `revisi/bab-1-3`. |
-| **Fase 2** | Naturalisasi & Penghapusan Pola AI (`humanizer-skripsi-id`) | **BERJALAN (Bab I Selesai)** | Bab I selesai; menunggu konfirmasi sebelum lanjut ke Bab II. |
+| **Fase 2** | Naturalisasi & Penghapusan Pola AI (`humanizer-skripsi-id`) | **BERJALAN (Bab I–II Selesai)** | Bab I committed (`08e4f92`); Bab II selesai, menunggu konfirmasi lanjut ke Bab III. |
 | **Fase 3** | Audit EYD V & Konsistensi Istilah (`editor-eyd-v`) | **BELUM DIMULAI** | Dieksekusi per bab pasca Fase 2. |
 | **Fase 4** | Audit Sitasi & Checklist Eksekusi Bab 4 (`audit-sitasi`) | **BELUM DIMULAI** | Meliputi audit 13 referensi + Checklist Eksekusi Bab 4. |
 
@@ -98,7 +98,13 @@
   4. Menajamkan pembuka latar belakang dan menyederhanakan konstruksi nominalisasi berlebih (*"Pembuatan indeks ... lazim digunakan"* $\rightarrow$ *"Untuk menekan latensi pembacaan, basis data lazim dilengkapi struktur indeks"*).
   5. Memecah kalimat panjang beruntun pada Subbab 1.6 (Bab II & Bab III) agar ritme kalimat lebih bervariasi tanpa mengurangi satu pun substansi Fase 1, angka, rumus, sitasi, maupun istilah Glosarium Terkunci.
   - *Usulan pesan commit:* `style(bab1): naturalisasi gaya bahasa akademik dan hapus pola AI (Fase 2)`
-- **Bab II (`hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md`):** Menunggu konfirmasi lanjut.
+- **Bab II (`hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md`) — SELESAI:**
+  1. Menghapus penghubung *English-ism* `di mana` pada Subbab 2.2 paragraf 1 (analogi Fathansyah, 2018) serta seluruh tanda pisah panjang (`—`) pada Subbab 2.5 paragraf 5 (`pg_relation_size()` vs. `pg_indexes_size()`).
+  2. Menghapus rantai transisi mekanis dan kalimat maraton (`Adapun...`, `agar... agar...` pada Subbab 2.1; rantai `sebaliknya... Meskipun demikian... Oleh sebab itu...` pada Subbab 2.5) menjadi kalimat-kalimat terukur dengan ritme bervariasi.
+  3. Menghilangkan seluruh bentuk kasual (`tiap` $\rightarrow$ `setiap`, `bisa` $\rightarrow$ `dapat`, `menaruh` $\rightarrow$ `menyimpan`, `ongkos baca` $\rightarrow$ `biaya pembacaan`, `segelintir` $\rightarrow$ `sedikit variasi`) sambil menjaga register formal-akademik.
+  4. Mengurangi konstruksi klise pembuka/definisi dan deret tiga contoh berulang (*Rule of Three*) pada Subbab 2.4 tanpa mengurangi ketajaman penjelasan teknis.
+  5. Menjaga utuh seluruh materi tambahan Fase 1 (`VACUUM ANALYZE`, `pg_statistic`, *visibility map*, *hint bits*, indeks implisit `PRIMARY KEY`/`UNIQUE`, *warm/cold cache*, *ring buffer* 256 KB, `pg_relation_size()` vs. `pg_indexes_size()`), kejelasan WAL *crash-safe*, seluruh sitasi, notasi kompleksitas, rujukan Gambar 2.1–2.2, serta istilah Glosarium Terkunci.
+  - *Usulan pesan commit:* `style(bab2): naturalisasi gaya bahasa akademik dan hapus pola AI (Fase 2)`
 - **Bab III (`hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md`):** Menunggu konfirmasi lanjut.
 
 ---
