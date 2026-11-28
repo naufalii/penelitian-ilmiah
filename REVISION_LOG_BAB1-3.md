@@ -19,9 +19,9 @@
 ### Target Penyuntingan Aktif (Branch `revisi/bab-1-3`)
 | File | Cakupan | Status |
 | :--- | :--- | :--- |
-| `hasil_revisi/02_Bab1_Pendahuluan_Revisi.md` | Bab I Pendahuluan (1.1–1.6) | **Fase 2 Selesai (Committed: `08e4f92`)** |
-| `hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md` | Bab II Landasan Teori (2.1–2.6) | **Fase 2 Selesai (Committed: `080f0d1`)** |
-| `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` | Bab III Metodologi Penelitian (3.1–3.3.6 + 5 blok SQL) | **Fase 2 Selesai** (Menunggu Konfirmasi Sebelum Fase 3) |
+| `hasil_revisi/02_Bab1_Pendahuluan_Revisi.md` | Bab I Pendahuluan (1.1–1.6) | **Fase 3 Selesai** (Menunggu Konfirmasi Lanjut ke Bab II) |
+| `hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md` | Bab II Landasan Teori (2.1–2.6) | Fase 2 Selesai (Committed: `080f0d1`; Antrean Fase 3) |
+| `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` | Bab III Metodologi Penelitian (3.1–3.3.6 + 5 blok SQL) | Fase 2 Selesai (Committed: `9f1a6e4`; Antrean Fase 3) |
 | `hasil_revisi/05_Daftar_Pustaka_Revisi.md` | Daftar Pustaka (13 entri APA 7th ID) | Belum Diubah (Menunggu Fase 4) |
 
 ### Berkas *Read-Only* (Dilarang Diubah)
@@ -56,8 +56,8 @@
 | :---: | :--- | :---: | :--- |
 | **Fase 0** | Repo Auto-Discovery, Git Check & Glosarium | **SELESAI** | Branch `revisi/bab-1-3` aktif; Glosarium & APA 7th ID terkunci. |
 | **Fase 1** | Audit Kelayakan Rancangan (`simulasi-dosen-penguji`) + Revisi Substansi Bab I–III | **SELESAI (Committed: `e900222`)** | Seluruh temuan K-1..K-3, M-1..M-4, dan m-1..m-3 diterapkan dan di-commit lokal di `revisi/bab-1-3`. |
-| **Fase 2** | Naturalisasi & Penghapusan Pola AI (`humanizer-skripsi-id`) | **SELESAI (Bab I–III; Bab III Menunggu Commit)** | Bab I (`08e4f92`) & Bab II (`080f0d1`) committed; Bab III selesai, menunggu konfirmasi sebelum Fase 3. |
-| **Fase 3** | Audit EYD V & Konsistensi Istilah (`editor-eyd-v`) | **BELUM DIMULAI** | Dieksekusi per bab pasca Fase 2. |
+| **Fase 2** | Naturalisasi & Penghapusan Pola AI (`humanizer-skripsi-id`) | **SELESAI (Bab I–III Committed)** | Bab I (`08e4f92`), Bab II (`080f0d1`), dan Bab III (`9f1a6e4`) committed lokal di `revisi/bab-1-3`. |
+| **Fase 3** | Audit EYD V & Konsistensi Istilah (`editor-eyd-v`) | **BERJALAN (Bab I Selesai)** | Bab I selesai; menunggu konfirmasi sebelum lanjut ke Bab II. |
 | **Fase 4** | Audit Sitasi & Checklist Eksekusi Bab 4 (`audit-sitasi`) | **BELUM DIMULAI** | Meliputi audit 13 referensi + Checklist Eksekusi Bab 4. |
 
 ---
@@ -111,7 +111,18 @@
   3. Menghapus pembuka/transisi kaku (`Adapun...`, `adalah sebagai berikut:`) dan tautologi/pleonasme prosedural (`Tahap awal dimulai dari pengkajian...`, `satu perangkat komputer yang sama`, `dibangkitkan sendiri... milik instansi atau perusahaan luar`).
   4. Memecah kalimat maraton pada Variabel Kontrol (Subbab 3.1.3), paragraf penjelasan `kode_referensi` (Subbab 3.1.1), dan penjelasan *constant folding* `md5()` (Subbab 3.3.5) untuk variasi ritme yang lugas.
   5. Menjaga 100% utuh bit-per-bit seluruh Zona Kebal Bab III: 5 blok kode SQL *inline*, Tabel 3.1, Tabel 3.2, Gambar 3.1 (`image/3.2.jpg`), 6 rumus LaTeX Subbab 3.3.6, spesifikasi perangkat keras/lunak, parameter protokol uji, dan 4 placeholder `[PERLU VERIFIKASI PENULIS: ...]`.
-  - *Usulan pesan commit:* `style(bab3): naturalisasi gaya bahasa akademik dan hapus pola AI (Fase 2)`
+  - *Usulan pesan commit:* `style(bab3): naturalisasi gaya bahasa akademik dan hapus pola AI (Fase 2)` *(Committed: `9f1a6e4`)*
+
+### Fase 3 — Audit EYD V & Konsistensi Istilah (`editor-eyd-v`)
+- **Bab I (`hasil_revisi/02_Bab1_Pendahuluan_Revisi.md`) — SELESAI (8 koreksi EYD V & Glosarium):**
+  1. Menghapus koma sebelum konjungsi subordinatif akibat `sehingga` pada 4 lokasi Subbab 1.1 (baris 7, 11, dan 13).
+  2. Menyeragamkan konjungsi `Meski` $\rightarrow$ `Meskipun` (Subbab 1.1 baris 7) dan bentuk kasual `tiap` $\rightarrow$ `setiap` (Subbab 1.1 baris 13).
+  3. Menyeragamkan `ruang simpan` $\rightarrow$ `ruang penyimpanan` dan `berkat B-Tree` $\rightarrow$ `berkat indeks B-Tree` (Subbab 1.1 baris 9) sesuai Global Terminology Lock.
+  4. Mengoreksi kapitalisasi, huruf miring satuan asing, serta menghindari kurung bersarang: `Megabyte atau *byte*` $\rightarrow$ `*megabyte* [MB] atau *byte*` (Subbab 1.3 butir 7).
+  5. Mengurai penulisan miring bergaris miring `*warm/cold cache* dan *ring buffer*` $\rightarrow$ `*warm cache*, *cold cache*, dan *ring buffer*` (Subbab 1.6 baris 63).
+  - *Usulan pesan commit:* `style(bab1): audit EYD V dan penyelarasan glosarium (Fase 3)`
+- **Bab II (`hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md`):** Menunggu konfirmasi lanjut.
+- **Bab III (`hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md`):** Menunggu konfirmasi lanjut.
 
 ---
 
