@@ -21,8 +21,8 @@
 | :--- | :--- | :--- |
 | `hasil_revisi/02_Bab1_Pendahuluan_Revisi.md` | Bab I Pendahuluan (1.1–1.6) | **Fase 3 Selesai (Committed: `cf0d4b6`)** |
 | `hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md` | Bab II Landasan Teori (2.1–2.6) | **Fase 3 Selesai (Committed: `f2fe4a9`)** |
-| `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` | Bab III Metodologi Penelitian (3.1–3.3.6 + 7 blok SQL) | **Fase 3 Selesai** (Menunggu Konfirmasi Sebelum Fase 4) |
-| `hasil_revisi/05_Daftar_Pustaka_Revisi.md` | Daftar Pustaka (13 entri APA 7th ID) | Belum Diubah (Menunggu Fase 4) |
+| `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` | Bab III Metodologi Penelitian (3.1–3.3.6 + 7 blok SQL) | **Fase 3 Selesai (Committed: `5fcf217`)** |
+| `hasil_revisi/05_Daftar_Pustaka_Revisi.md` | Daftar Pustaka (13 entri APA 7th ID) | **Fase 4 SELESAI** |
 
 ### Berkas *Read-Only* (Dilarang Diubah)
 - `hasil_revisi/01_Tugas1_Jurnal_Pendukung_Revisi.md` (referensi silang sitasi)
@@ -57,8 +57,8 @@
 | **Fase 0** | Repo Auto-Discovery, Git Check & Glosarium | **SELESAI** | Branch `revisi/bab-1-3` aktif; Glosarium & APA 7th ID terkunci. |
 | **Fase 1** | Audit Kelayakan Rancangan (`simulasi-dosen-penguji`) + Revisi Substansi Bab I–III | **SELESAI (Committed: `e900222`)** | Seluruh temuan K-1..K-3, M-1..M-4, dan m-1..m-3 diterapkan dan di-commit lokal di `revisi/bab-1-3`. |
 | **Fase 2** | Naturalisasi & Penghapusan Pola AI (`humanizer-skripsi-id`) | **SELESAI (Bab I–III Committed)** | Bab I (`08e4f92`), Bab II (`080f0d1`), dan Bab III (`9f1a6e4`) committed lokal di `revisi/bab-1-3`. |
-| **Fase 3** | Audit EYD V & Konsistensi Istilah (`editor-eyd-v`) | **SELESAI (Bab I–III; Bab III Menunggu Commit)** | Bab I (`cf0d4b6`) & Bab II (`f2fe4a9`) committed; Bab III selesai, menunggu konfirmasi sebelum Fase 4. |
-| **Fase 4** | Audit Sitasi & Checklist Eksekusi Bab 4 (`audit-sitasi`) | **BELUM DIMULAI** | Meliputi audit 13 referensi + Checklist Eksekusi Bab 4. |
+| **Fase 3** | Audit EYD V & Konsistensi Istilah (`editor-eyd-v`) | **SELESAI (Bab I–III Committed)** | Bab I (`cf0d4b6`), Bab II (`f2fe4a9`), dan Bab III (`5fcf217`) committed lokal di `revisi/bab-1-3`. |
+| **Fase 4** | Audit Sitasi & Checklist Eksekusi Bab 4 (`audit-sitasi`) | **SELESAI** | 58 sitasi in-text sinkron 1-ke-1 dengan 13 entri Daftar Pustaka (0 orphan, 0 uncited); urutan sitasi jamak APA 7th Section 8.12 diselaraskan; Checklist Bab IV lengkap. |
 
 ---
 
@@ -132,9 +132,65 @@
   3. Menyeragamkan `rasio ruang simpan indeks` $\rightarrow$ `rasio ruang penyimpanan indeks` (Subbab 3.3.5 baris 226) sesuai Global Terminology Lock #8.
   4. Menggabungkan bentuk terikat `pasca-` dengan istilah asing miring memakai tanda hubung: `pasca *warm-up*` $\rightarrow$ `pasca-*warm-up*` (Subbab 3.3.6 baris 246).
   5. Menambahkan tanda titik pada singkatan umum `vs` $\rightarrow$ `vs.` (Subbab 3.3.6 baris 263).
-  - *Usulan pesan commit:* `style(bab3): audit EYD V dan penyelarasan glosarium (Fase 3)`
+  - *Usulan pesan commit:* `style(bab3): audit EYD V dan penyelarasan glosarium (Fase 3)` *(Committed: `5fcf217`)*
 
 ---
 
-## 7. Log Audit Sitasi Fase 4 & Checklist Eksekusi Bab IV
-*(Akan diisi pada Fase 4).*
+## 7. Log Audit Sitasi Fase 4 (`audit-sitasi`) & Checklist Eksekusi Bab IV
+
+### A. Ringkasan Audit Sitasi Bab I–III
+- **Gaya Sitasi Terkunci:** APA 7th Edition (Adaptasi Bahasa Indonesia, `dkk.`, `&` dalam kurung vs. `dan` dalam narasi).
+- **Total Sitasi dalam Teks:** 58 kemunculan (8 di Bab I, 50 di Bab II, 0 di Bab III) merujuk 13 sumber unik.
+- **Total Entri Daftar Pustaka:** 13 entri (urutan alfabetis A–Z valid; `The PostgreSQL Global Development Group` diurutkan di bawah **P** sesuai APA 7th Section 9.44).
+- **Status Sinkronisasi 1-ke-1:** **SINKRON PENUH** — `0` *Orphan Citations*, `0` *Uncited References*, `0` kesalahan ejaan nama belakang/tahun/`dkk.`/`&` vs. `dan`.
+- **Perbaikan Format & Penanda Metadata di `hasil_revisi/05_Daftar_Pustaka_Revisi.md`:**
+  1. **Fathansyah (2018):** `(Edisi Revisi Ketiga)` $\rightarrow$ `(Edisi revisi ke-3)` (*sentence case* keterangan edisi APA 7th).
+  2. **Saputri dkk. (2023):** Menambahkan struktur `Dalam *Prosiding...*` + `[LENGKAPI: Penerbit/Penyelenggara]` + `[LENGKAPI: DOI atau URL artikel]`.
+  3. **Rizky & Zulfikar (2025)** dan **Yusfa dkk. (2025):** Menambahkan `[LENGKAPI: DOI atau URL langsung artikel]` karena URL saat ini masih mengarah ke beranda jurnal JISBT (`https://journal.jci.co.id/jisbt`).
+  4. **The PostgreSQL Global Development Group (2025):** Menambahkan `[PERLU VERIFIKASI PENULIS: pastikan URL mengarah ke dokumentasi versi 17.0 dan verifikasi tahun rilis]` karena URL `/docs/current/` bersifat dinamis.
+  5. **Catatan Tata Letak Tipografi (Baris 4):** Merapikan kurung bersarang `(*volume*(isu))` $\rightarrow$ `berformat *volume*(isu)`.
+- **Temuan Kemutakhiran (`[CEK KEMUTAKHIRAN]`):**
+  - `Connolly & Begg (2015)` (11 tahun) — **Buku teks teori fundamental** (pengecualian wajar).
+  - `Elmasri & Navathe (2016)` (10 tahun) — **Buku teks teori fundamental** (pengecualian wajar).
+  - `Fathansyah (2018)` (8 tahun) & `Silberschatz dkk. (2019)` (7 tahun) — **Buku teks teori fundamental** (> 5 tahun, pengecualian wajar).
+  - Seluruh 5 artikel jurnal/prosiding empiris (2023–2025) serta 4 rujukan teknis PostgreSQL (2021–2025) berada dalam rentang **1–5 tahun (Mutakhir)**.
+- **Penyelarasan Urutan Sitasi Jamak dalam Kurung (APA 7th Section 8.12 — SELESAI):**
+  - Menukar `(Rogov, 2023; The PostgreSQL Global Development Group, 2025)` $\rightarrow$ `(The PostgreSQL Global Development Group, 2025; Rogov, 2023)` pada `hasil_revisi/02_Bab1_Pendahuluan_Revisi.md` (L13) dan `hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md` (L9).
+  - Seluruh sitasi jamak lain di Bab I–II (`(Dombrovskaya dkk., 2021; Rogov, 2023)` di Bab II L16 & L61, serta `(Rogov, 2023; Suzuki, 2024)` di Bab II L61) telah dipindai dan terverifikasi 100% mengikuti urutan alfabetis Daftar Pustaka (D < P < R < S).
+- **Pesan Commit Fase 4:** `docs(pustaka): audit sitasi APA 7th, selaraskan urutan sitasi jamak, dan lengkapi checklist Bab IV (Fase 4)`
+
+---
+
+### B. Checklist Eksekusi Bab IV (Pra-Eksekusi s.d. Pasca-Revisi)
+
+#### 1. Pra-Eksekusi & Verifikasi Konfigurasi PostgreSQL 17.0 (Wajib Mengisi 4 Placeholder Subbab 3.3.1)
+- [ ] Tutup seluruh aplikasi berat dan `pgAdmin 4` di latar belakang agar RAM 8 GB bersih; jalankan seluruh eksperimen secara eksklusif melalui **`psql` CLI**.
+- [ ] Verifikasi versi DBMS (`SELECT version();`) sesuai `PostgreSQL 17.0` pada `Windows 11 Home 64-bit`.
+- [ ] Jalankan 4 kueri berikut di `psql` lalu isikan nilainya ke Subbab 3.3.1 (`04_Bab3_Metodologi_Penelitian_Revisi.md`) menggantikan seluruh `[PERLU VERIFIKASI PENULIS: ...]`:
+  - [ ] `SHOW shared_buffers;`
+  - [ ] `SHOW work_mem;`
+  - [ ] `SHOW effective_cache_size;`
+  - [ ] `SHOW max_parallel_workers_per_gather;` (nilai bawaan server)
+
+#### 2. Urutan Eksekusi Eksperimen Terkontrol di `psql` (Total 225 Pengukuran + 9 Data Ukuran)
+- [ ] Buat `db_riset_indeks` dan tabel `transaksi_pembayaran` tanpa `UNIQUE` pada `kode_referensi` (Subbab 3.3.2); pastikan lewat `\d transaksi_pembayaran` bahwa hanya `transaksi_pembayaran_pkey` yang ada.
+- [ ] Aktifkan pencatatan log sesi `psql` (`\o log_bab4_<volume>_<skenario>.txt`) agar seluruh keluaran `EXPLAIN (ANALYZE, BUFFERS)` terekam mentah dan dapat diaudit.
+- [ ] Jalankan siklus penuh secara berurutan untuk **Volume 100.000**, **500.000**, dan **1.000.000 baris**:
+  - [ ] Jalankan blok 3.3.3 (`DROP INDEX IF EXISTS` keduanya $\rightarrow$ `TRUNCATE TABLE transaksi_pembayaran RESTART IDENTITY;` $\rightarrow$ `SELECT setseed(0.5);` $\rightarrow$ `INSERT ... generate_series(1, N)` $\rightarrow$ `VACUUM ANALYZE transaksi_pembayaran;`).
+  - [ ] Catat ukuran tabel utama `pg_relation_size('transaksi_pembayaran')` (`ukuran_terformat` & `ukuran_bytes`).
+  - [ ] Tetapkan sesi tunggal `SET max_parallel_workers_per_gather = 0;` dan pastikan `SHOW max_parallel_workers_per_gather;` bernilai `0`.
+  - [ ] **Skenario A (Tanpa Indeks):** Jalankan `DROP INDEX IF EXISTS` (keduanya) + `ANALYZE transaksi_pembayaran;`. Uji 5 kunci sampel tersebar (1%, 25%, 50%, 75%, 99% dari $N$): **2x *warm-up* (buang)** + **5x eksekusi terukur** per kunci ($m = 25$).
+  - [ ] **Skenario B (Indeks B-Tree):** Jalankan `CREATE INDEX idx_btree_kode_ref ... USING btree` + `ANALYZE`. Catat ukuran `idx_btree_kode_ref` via `pg_relation_size()`. Ulangi protokol 5 kunci $\times$ (2 *warm-up* + 5 ukur) = 25 data ukur.
+  - [ ] **Skenario C (Indeks *Hash*):** Jalankan `DROP INDEX idx_btree_kode_ref` + `CREATE INDEX idx_hash_kode_ref ... USING hash` + `ANALYZE`. Catat ukuran `idx_hash_kode_ref` via `pg_relation_size()`. Ulangi protokol 5 kunci $\times$ (2 *warm-up* + 5 ukur) = 25 data ukur.
+
+#### 3. Bukti Pengujian & Perhitungan Wajib untuk Tabel 3.2 dan Subbab 3.3.6 (Bab IV)
+- [ ] Verifikasi **`Scan Node`** pada setiap log: Skenario A wajib `Seq Scan` (bukan `Parallel Seq Scan`), Skenario B wajib `Index Scan using idx_btree_kode_ref`, Skenario C wajib `Index Scan using idx_hash_kode_ref`.
+- [ ] Verifikasi ***constant folding* `md5()`**: pastikan baris `Index Cond` / `Filter` menampilkan konstanta literal `'TRX-...'` (bukan evaluasi fungsi per baris).
+- [ ] Catat seluruh metrik mentah & agregat Tabel 3.2 untuk 9 kombinasi perlakuan: `Jalur Akses (Scan Node)`, rata-rata *Planning Time* (ms), rata-rata $\bar{x}$ dan standar deviasi $s$ *Execution Time* (ms), *Shared Buffers Hit* (blok), *Shared Buffers Read* (blok — perhatikan perilaku *ring buffer* 256 KB pada *Seq Scan* 500k & 1M baris), dan *Ukuran Indeks* (MB & *byte*).
+- [ ] Hitung seluruh metrik analisis Subbab 3.3.6: $\bar{x}$, $s$, Persentase Penurunan Waktu (%), Faktor Percepatan (*Speedup*), Penghematan Ruang (%), dan Rasio Ukuran Indeks terhadap Tabel Utama (%).
+- [ ] Ambil tangkapan layar (*screenshot*) representatif keluaran `psql` untuk setiap skenario sebagai bukti visual Bab IV / Lampiran.
+
+#### 4. Langkah Pasca-Revisi & Sinkronisasi Dokumen Akhir
+- [ ] Lengkapi 4 penanda metadata di `hasil_revisi/05_Daftar_Pustaka_Revisi.md` (DOI/URL langsung artikel JISBT pada Rizky & Zulfikar [2025] dan Yusfa dkk. [2025]; penerbit/penyelenggara & DOI/URL artikel SITASI pada Saputri dkk. [2023]; URL spesifik versi 17.0 & tahun rilis PostgreSQL documentation).
+- [ ] Ekstrak 3 gambar tertanam (`word/media/image1.jpg`–`image3.jpg`) dari `hasil_docx/Naskah_PI_Bab1_sd_DaftarPustaka_Naufal_Ali_Hilmi.docx` ke direktori `image/` (`image/2.3.jpg`, `image/2.4.jpg`, `image/3.2.jpg`) agar arsip gambar Markdown sinkron di repositori.
+- [ ] Ekspor ulang seluruh berkas Markdown final (`02_Bab1` s.d. `05_Daftar_Pustaka`) ke berkas `.docx` baru di direktori terpisah (mis. `./revised/`) dengan *Hanging Indent* 1,27 cm untuk Daftar Pustaka, tanpa menimpa arsip lama di `hasil_docx/` sebelum pemeriksaan visual selesai.
