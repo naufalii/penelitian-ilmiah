@@ -1,0 +1,97 @@
+# REVISION LOG — PENULISAN ILMIAH (BAB I–III)
+
+## 1. Metadata & Konfigurasi Revisi
+- **Judul PI:** Analisis Komparasi Kinerja Indeks B-Tree dan Hash Index terhadap Waktu Eksekusi Kueri pada Tabel Transaksional PostgreSQL dengan Skema Data Sintetis *(judul resmi dipertahankan)*
+- **Peneliti:** Naufal Ali Hilmi
+- **Branch Kerja Git:** `revisi/bab-1-3` (dibuat dari `main` commit `38c4d24`; tanpa `git push` / `git reset --hard`)
+- **Cakupan Revisi (Scope Lock):** Bab I–Bab III dan Daftar Pustaka (Pra-Eksekusi; Bab IV dan Bab V belum dibuat)
+- **Gaya Sitasi Terkunci:** **APA 7th Edition (Adaptasi Bahasa Indonesia dengan `dkk.`)**
+- **Skill Aktif (Jalur Global — 9 skill internasional di `.claude/skills/` & `.agents/skills/` diabaikan):**
+  1. `C:\Users\user\.gemini\config\skills\simulasi-dosen-penguji\SKILL.md`
+  2. `C:\Users\user\.gemini\config\skills\humanizer-skripsi-id\SKILL.md`
+  3. `C:\Users\user\.gemini\config\skills\editor-eyd-v\SKILL.md`
+  4. `C:\Users\user\.gemini\config\skills\audit-sitasi\SKILL.md`
+
+---
+
+## 2. Peta File Repositori
+
+### Target Penyuntingan Aktif (Branch `revisi/bab-1-3`)
+| File | Cakupan | Status |
+| :--- | :--- | :--- |
+| `hasil_revisi/02_Bab1_Pendahuluan_Revisi.md` | Bab I Pendahuluan (1.1–1.6) | Revisi Substansi Fase 1 Selesai (Siap Fase 2) |
+| `hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md` | Bab II Landasan Teori (2.1–2.6) | Revisi Substansi Fase 1 Selesai (Siap Fase 2) |
+| `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` | Bab III Metodologi Penelitian (3.1–3.3.6 + 5 blok SQL) | Revisi Substansi Fase 1 Selesai (Siap Fase 2) |
+| `hasil_revisi/05_Daftar_Pustaka_Revisi.md` | Daftar Pustaka (13 entri APA 7th ID) | Belum Diubah (Menunggu Fase 4) |
+
+### Berkas *Read-Only* (Dilarang Diubah)
+- `hasil_revisi/01_Tugas1_Jurnal_Pendukung_Revisi.md` (referensi silang sitasi)
+- `hasil_revisi/00_AUDIT_DAN_CHANGELOG.md` (catatan riwayat audit lama & metadata PDF jurnal)
+- Seluruh berkas Word di `hasil_docx/*.docx` (`01_Tugas1` s.d. `05_Daftar_Pustaka` dan `Naskah_PI_Bab1_sd_DaftarPustaka_Naufal_Ali_Hilmi.docx`)
+
+---
+
+## 3. Global Terminology Lock (TERKUNCI — Gate Fase 0)
+
+| No | Konsep / Istilah | Bentuk Terkunci | Aturan Format EYD V |
+| :---: | :--- | :--- | :--- |
+| 1 | Basis data | **basis data** | Tegak (baku KBBI); `database` hanya dipertahankan pada kutipan langsung / judul rujukan. |
+| 2 | Kueri | **kueri** | Tegak (baku KBBI). |
+| 3 | Penamaan Indeks B-Tree | **indeks B-Tree** (atau **B-Tree** saat merujuk strukturnya) | Tegak; judul resmi PI dipertahankan apa adanya. |
+| 4 | Penamaan Indeks Hash | **indeks *hash*** | `indeks` tegak, `*hash*` miring (Opsi B terkunci); kode SQL `USING hash` tetap di *inline code*. |
+| 5 | Pemindaian tanpa indeks | **pemindaian berurutan (*sequential scan*)** saat definisi; ***Sequential Scan*** saat merujuk *scan node* PostgreSQL | Hapus variasi `pemindaian sekuensial`; miring untuk istilah Inggris. |
+| 6 | Data buatan | **data sintetis** (padanan `(*synthetic data*)` cukup sekali di Bab I) | Tegak (baku KBBI); seragamkan variasi `data buatan` / `baris buatan` / `data tiruan`. |
+| 7 | Server | **server** | Tegak (baku KBBI). |
+| 8 | Media penyimpanan / disk | ***disk*** (miring) atau **media penyimpanan** / **ruang penyimpanan fisik** (tegak) | Hapus frasa `piringan disk` karena perangkat uji memakai SSD M.2 PCIe NVMe. |
+| 9 | Satuan ukuran & waktu | ***byte*** (miring konsisten), **KB**, **MB**, **GB**, **ms** | Hapus variasi `Bytes` pada Tabel 3.2; beri 1 spasi antara angka dan satuan (`8 KB`, `4 *byte*`, `256 GB`, `15 ms`), kecuali `%` (`100%`). |
+| 10 | Metrik & istilah teknis asing | Dicetak **miring konsisten** (termasuk di header tabel & sub-butir): `*Planning Time*`, `*Execution Time*`, `*Shared Buffers*`, `*Shared Buffers Hit*`, `*Shared Buffers Read*`, `*Index Size*`, `*Command Line Interface*`, `*shared hit*`, `*shared read*`, `*warm cache*`, `*cold cache*`, `*crash-safe*`, `*heap file*`, `*heap table*`, `*pages*`, `*hash*`, `*bucket*`, `*hash collision*`, `*overflow pages*`, `*insert*`, `*update*`, `*delete*`, `*e-commerce*`, `*Scan Node*`, `*warm-up*`, `*ring buffer*`, `*visibility map*`, `*hint bits*`, `*single-worker*`, `*constant folding*` | Miring penuh untuk istilah asing non-KBBI; sintaks/fungsi/kolom SQL tetap dalam *inline code*. |
+| 11 | Rujukan Bab, Tabel, Gambar | **Bab I–Bab V**, **Tabel X.Y**, **Gambar X.Y** | Kapital jika diikuti nomor; huruf kecil jika umum (*pada tabel berikut*). |
+| 12 | Kata penghubung *di mana* | **Dihapus** dari fungsi konjungsi | Ganti dengan `yang`, `ketika`, `tempat`, atau struktur kalimat aktif/pasif baku. |
+
+---
+
+## 4. Status Progres Pipeline
+
+| Fase | Deskripsi | Status | Catatan |
+| :---: | :--- | :---: | :--- |
+| **Fase 0** | Repo Auto-Discovery, Git Check & Glosarium | **SELESAI** | Branch `revisi/bab-1-3` aktif; Glosarium & APA 7th ID terkunci. |
+| **Fase 1** | Audit Kelayakan Rancangan (`simulasi-dosen-penguji`) + Revisi Substansi Bab I–III | **SELESAI (Checkpoint `git diff`)** | Seluruh temuan K-1..K-3, M-1..M-4, dan m-1..m-3 telah diterapkan ke Bab I–III. Menunggu tinjauan `git diff` sebelum masuk Fase 2. |
+| **Fase 2** | Naturalisasi & Penghapusan Pola AI (`humanizer-skripsi-id`) | **BELUM DIMULAI** | Akan dijalankan per bab mulai dari Bab I setelah konfirmasi. |
+| **Fase 3** | Audit EYD V & Konsistensi Istilah (`editor-eyd-v`) | **BELUM DIMULAI** | Dieksekusi per bab pasca Fase 2. |
+| **Fase 4** | Audit Sitasi & Checklist Eksekusi Bab 4 (`audit-sitasi`) | **BELUM DIMULAI** | Meliputi audit 13 referensi + Checklist Eksekusi Bab 4. |
+
+---
+
+## 5. Log Audit & Revisi Substansi Fase 1 (`simulasi-dosen-penguji`)
+
+### Status Implementasi Temuan Gate Fase 1
+| Kode | Tingkat | Ringkasan Temuan | Status | Lokasi Penerapan |
+| :---: | :---: | :--- | :---: | :--- |
+| **K-1** | `[KRITIS]` | Celah *ring buffer* & ketiadaan `Shared Buffers Read` + `Jalur Akses (Scan Node)` pada Tabel 3.2 | **SELESAI** | Bab II (2.5), Bab III (3.3.5, Tabel 3.2) |
+| **K-2** | `[KRITIS]` | Revisi Opsi 2A: 5 kunci sampel tersebar (1%, 25%, 50%, 75%, 99%), 2x *warm-up* dibuang + 5x terukur ($\bar{x}$ & $s$), hapus klaim keliru bias *heap*, kunci *warm cache* di Batasan 1.3 | **SELESAI** | Bab I (1.3), Bab III (3.2, 3.3.5, 3.3.6, Tabel 3.2) |
+| **K-3** | `[KRITIS]` | Parameter PostgreSQL 17.0 (`[PERLU VERIFIKASI PENULIS: ...]`) & `SET max_parallel_workers_per_gather = 0;` (*single-worker*) | **SELESAI** | Bab I (1.3), Bab III (3.1.3, 3.2, 3.3.1, 3.3.5) |
+| **M-1** | `[MAYOR]` | Penyelarasan Variabel Terikat Utama vs Metrik Pendukung Diagnostik | **SELESAI** | Bab I (1.3, 1.6), Bab III (3.1.3, 3.2, 3.3.5, Tabel 3.2) |
+| **M-2** | `[MAYOR]` | Tambahan batasan eksplisit (*write penalty*, `CREATE INDEX`, *cold cache*, *crash recovery* WAL, kueri rentang) & teori ringkas `VACUUM ANALYZE`, indeks implisit `PK`/`UNIQUE`, *warm/cold cache*, *ring buffer*, dan `pg_relation_size()` vs `pg_indexes_size()` (hanya memakai referensi existing) | **SELESAI** | Bab I (1.3, 1.6), Bab II (2.1, 2.2, 2.5) |
+| **M-3** | `[MAYOR]` | Update SQL 3.3.3 (`DROP INDEX IF EXISTS` + `SELECT setseed(0.5);`), `ANALYZE` di Skenario A (3.3.4), ukuran tabel utama `pg_relation_size('transaksi_pembayaran')` (3.3.5), dan keterangan indeks PK `transaksi_pembayaran_pkey` (3.3.2) | **SELESAI** | Bab III (3.3.2, 3.3.3, 3.3.4, 3.3.5) |
+| **M-4** | `[MAYOR]` | Penambahan Subbab 3.3.6 Teknik Analisis Data (rumus $\bar{x}$, $s$, penurunan waktu %, *speedup*, penghematan ruang %, rasio ukuran indeks terhadap tabel utama) | **SELESAI** | Bab III (3.2, 3.3.6) |
+| **m-1** | `[MINOR]` | Penetapan `psql` CLI sebagai klien pengujian eksklusif | **SELESAI** | Bab I (1.3), Bab III (3.1.3, 3.2, 3.3.1, 3.3.5) |
+| **m-2** | `[MINOR]` | Keterangan *constant folding* `md5()` & perubahan alias `AS ukuran_mb` $\rightarrow$ `AS ukuran_terformat` | **SELESAI** | Bab III (3.3.5) |
+| **m-3** | `[MINOR]` | Penegasan dimensi kinerja indeks di Bab 1.1, penghapusan `piringan disk` (Bab 2.1), dan pembeda *Index Scan* vs *Bitmap Index Scan* (Bab 2.2) | **SELESAI** | Bab I (1.1), Bab II (2.1, 2.2) |
+| **m-4** | `[MINOR]` | Arsip gambar mentah (`image/2.3.jpg`, `image/2.4.jpg`, `image/3.2.jpg`) belum tersimpan terpisah di repo | **DICATAT** | Tertanam di `hasil_docx/*.docx` |
+
+### Daftar Placeholder `[PERLU VERIFIKASI PENULIS]` Aktif
+- `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` (Subbab 3.3.1):
+  - `shared_buffers`: `[PERLU VERIFIKASI PENULIS: hasil SHOW shared_buffers]`
+  - `work_mem`: `[PERLU VERIFIKASI PENULIS: hasil SHOW work_mem]`
+  - `effective_cache_size`: `[PERLU VERIFIKASI PENULIS: hasil SHOW effective_cache_size]`
+  - `max_parallel_workers_per_gather` (bawaan server): `[PERLU VERIFIKASI PENULIS: hasil SHOW max_parallel_workers_per_gather]`
+
+---
+
+## 6. Log Penyuntingan Fase 2 & Fase 3
+*(Akan diisi bertahap per bab pada Fase 2 dan Fase 3).*
+
+---
+
+## 7. Log Audit Sitasi Fase 4 & Checklist Eksekusi Bab IV
+*(Akan diisi pada Fase 4).*
