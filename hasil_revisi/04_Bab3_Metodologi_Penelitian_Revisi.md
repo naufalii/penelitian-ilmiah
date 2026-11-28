@@ -2,16 +2,16 @@
 # METODOLOGI PENELITIAN
 
 ## 3.1 Sumber dan Karakteristik Data Penelitian
-Metode kuantitatif eksperimental diterapkan dalam penelitian ini melalui pengujian langsung pada mesin basis data PostgreSQL 17.0. Data primer dikumpulkan dari hasil pengukuran waktu eksekusi kueri beserta ukuran fisik berkas indeks pada media penyimpanan. Seluruh baris uji dibangkitkan sendiri dalam bentuk data sintetis di lingkungan PostgreSQL tanpa mengambil rekaman produksi milik instansi atau perusahaan luar.
+Penelitian ini menggunakan metode kuantitatif eksperimental melalui pengujian langsung pada mesin basis data PostgreSQL 17.0. Data primer diperoleh dari pengukuran waktu eksekusi kueri beserta ukuran fisik berkas indeks pada media penyimpanan. Seluruh baris uji dibangkitkan sebagai data sintetis di dalam PostgreSQL tanpa memakai rekaman produksi pihak eksternal.
 
 Pemilihan data sintetis bertumpu pada dua pertimbangan praktis:
 1. **Perlindungan Privasi dan Kerahasiaan Data:**  
-   Rekaman transaksi asli pada layanan pembayaran maupun platform *e-commerce* memuat identitas pelanggan dan rincian finansial yang dilindungi aturan privasi, sehingga datanya tidak terbuka untuk eksperimen akademik.
+   Rekaman transaksi asli pada layanan pembayaran maupun platform *e-commerce* memuat identitas pelanggan dan rincian finansial yang dilindungi aturan privasi, sehingga tidak dapat digunakan secara terbuka untuk eksperimen akademik.
 2. **Keterukuran dan Skalabilitas Pengujian:**  
-   Pembuatan data melalui skrip memungkinkan jumlah baris serta sebaran nilai diatur sesuai kebutuhan eksperimen. Ukuran tabel dapat dinaikkan dari 100.000 menjadi 500.000 hingga 1.000.000 baris untuk mengamati perbandingan kinerja indeks B-Tree dengan kompleksitas waktu $O(\log n)$ dan indeks *hash* dengan kompleksitas waktu $O(1)$.
+   Pembangkitan data melalui skrip memungkinkan jumlah baris serta sebaran nilai diatur sesuai rancangan eksperimen. Ukuran tabel dapat ditingkatkan dari 100.000 menjadi 500.000 hingga 1.000.000 baris untuk mengamati perbandingan kinerja indeks B-Tree dengan kompleksitas waktu $O(\log n)$ dan indeks *hash* dengan kompleksitas waktu $O(1)$.
 
 ### 3.1.1 Struktur Skema Tabel Transaksional
-Untuk merepresentasikan aktivitas pembayaran daring, disusun sebuah tabel uji bernama `transaksi_pembayaran` yang menampung riwayat transaksi harian. Rincian nama kolom, tipe data, fungsi atribut, serta tingkat kardinalitasnya tercantum pada Tabel 3.1.
+Aktivitas pembayaran daring direpresentasikan melalui tabel uji `transaksi_pembayaran` yang menampung riwayat transaksi harian. Rincian nama kolom, tipe data, fungsi atribut, dan tingkat kardinalitasnya tercantum pada Tabel 3.1.
 
 **Tabel 3.1 Struktur Atribut Tabel `transaksi_pembayaran`**
 
@@ -24,66 +24,66 @@ Untuk merepresentasikan aktivitas pembayaran daring, disusun sebuah tabel uji be
 | `status_transaksi` | `VARCHAR(20)` | Status verifikasi pembayaran (`BERHASIL`, `PENDING`, `GAGAL`) | Rendah (3 variasi nilai) |
 | `waktu_transaksi` | `TIMESTAMP` | Tanggal dan waktu pencatatan transaksi | Tinggi |
 
-Dari enam atribut pada Tabel 3.1, pemasangan indeks B-Tree dan indeks *hash* diarahkan khusus ke kolom `kode_referensi` bertipe `VARCHAR(64)` yang setiap nilainya memiliki panjang tetap 36 karakter dari gabungan awalan `'TRX-'` dan keluaran fungsi *hash* MD5. Pada operasional sistem OLTP sehari-hari, penelusuran bukti pembayaran oleh pengguna maupun administrator umumnya memakai nomor referensi unik melalui klausa kesetaraan nilai (`=`).
+Dari enam atribut pada Tabel 3.1, indeks B-Tree dan indeks *hash* dipasang khusus pada kolom `kode_referensi` bertipe `VARCHAR(64)`. Setiap nilainya memiliki panjang tetap 36 karakter dari gabungan awalan `'TRX-'` dan keluaran fungsi *hash* MD5. Pada sistem OLTP harian, penelusuran bukti pembayaran oleh pengguna maupun administrator lazim memanfaatkan nomor referensi unik melalui klausa kesetaraan nilai (`=`).
 
 ### 3.1.2 Skenario Volume Baris Data
-Ukuran tabel dibagi ke dalam tiga tingkatan jumlah baris untuk melihat perubahan waktu baca dan pemakaian ruang indeks seiring pertambahan data:
+Ukuran tabel dibagi atas tiga tingkatan jumlah baris untuk mengamati perubahan waktu baca dan pemakaian ruang indeks seiring pertambahan data:
 1. **Skenario 100.000 Baris Data:** Mewakili kapasitas tabel transaksi pada tahap awal operasional aplikasi.
 2. **Skenario 500.000 Baris Data:** Merepresentasikan akumulasi rekaman pembayaran pada beban kerja menengah.
-3. **Skenario 1.000.000 Baris Data:** Menguji tabel berkapasitas besar untuk melihat ketahanan waktu baca indeks B-Tree dengan kompleksitas waktu $O(\log n)$ dibandingkan indeks *hash* dengan kompleksitas waktu $O(1)$.
+3. **Skenario 1.000.000 Baris Data:** Menguji tabel berkapasitas besar untuk mengamati ketahanan waktu baca indeks B-Tree dengan kompleksitas waktu $O(\log n)$ dibandingkan indeks *hash* dengan kompleksitas waktu $O(1)$.
 
 ### 3.1.3 Variabel Penelitian
 Variabel yang diamati dalam eksperimen ini terbagi atas tiga kelompok:
 1. **Variabel Bebas (*Independent Variables*):**  
    Perlakuan yang diubah selama eksperimen mencakup kondisi indeks pada kolom `kode_referensi` (Tanpa Indeks / *Sequential Scan*, indeks B-Tree, dan indeks *hash*) serta jumlah baris tabel (100.000, 500.000, dan 1.000.000 baris).
 2. **Variabel Terikat (*Dependent Variables*) dan Metrik Pendukung:**  
-   * **Variabel Terikat Utama:** Hasil ukur inti yang digunakan untuk menjawab rumusan masalah meliputi waktu eksekusi kueri (*Execution Time*) dalam satuan milidetik (ms) dan ukuran fisik berkas indeks (*Index Size*) dalam satuan Megabyte (MB) atau *byte* beserta proporsinya terhadap ukuran fisik tabel utama.
+   * **Variabel Terikat Utama:** Hasil ukur inti untuk menjawab rumusan masalah meliputi waktu eksekusi kueri (*Execution Time*) dalam satuan milidetik (ms) dan ukuran fisik berkas indeks (*Index Size*) dalam satuan Megabyte (MB) atau *byte* beserta proporsinya terhadap ukuran fisik tabel utama.
    * **Metrik Pendukung Diagnostik:** Indikator teknis pelengkap dari keluaran `EXPLAIN (ANALYZE, BUFFERS)` yang dicatat untuk memverifikasi perilaku *Query Optimizer* dan memori meliputi *Planning Time* (ms), *Shared Buffers Hit* (blok), *Shared Buffers Read* (blok), serta jalur akses eksekusi (*Scan Node*).
 3. **Variabel Kontrol (*Controlled Variables*):**  
-   Faktor yang dijaga tetap sama sepanjang pengambilan data meliputi spesifikasi perangkat keras komputer uji, sistem operasi Windows 11 Home 64-bit, versi DBMS PostgreSQL 17.0 beserta konfigurasi memorinya (`shared_buffers`, `work_mem`, `effective_cache_size`), penetapan eksekusi sesi tunggal (`max_parallel_workers_per_gather = 0`), klien eksekusi tunggal `psql` (*Command Line Interface*), skema tabel `transaksi_pembayaran`, *seed* pembangkit angka acak (`setseed(0.5)`), protokol pemanasan (*warm-up*) pada kondisi *warm cache*, serta sintaks kueri `SELECT`.
+   Faktor yang dijaga tetap sepanjang pengambilan data mencakup spesifikasi perangkat keras komputer uji, sistem operasi Windows 11 Home 64-bit, serta PostgreSQL 17.0 beserta konfigurasi memorinya (`shared_buffers`, `work_mem`, `effective_cache_size`). Kontrol lingkungan juga meliputi penetapan eksekusi sesi tunggal (`max_parallel_workers_per_gather = 0`), klien eksekusi tunggal `psql` (*Command Line Interface*), skema tabel `transaksi_pembayaran`, *seed* pembangkit angka acak (`setseed(0.5)`), protokol pemanasan (*warm-up*) pada kondisi *warm cache*, dan sintaks kueri `SELECT`.
 
 ---
 
 ## 3.2 Alur Tahapan Penelitian
-Pelaksanaan eksperimen dibagi menjadi enam tahap berurutan supaya seluruh prosedur dapat diulang dengan hasil yang konsisten. Urutan kerja penelitian digambarkan pada Gambar 3.1.
+Pelaksanaan eksperimen disusun dalam enam tahap berurutan agar seluruh prosedur dapat diulang dengan hasil yang konsisten. Urutan kerja penelitian digambarkan pada Gambar 3.1.
 
 ```
 [Gambar 3.1 Diagram Alir Tahapan Penelitian]
 (Posisi rujukan berkas gambar: image/3.2.jpg)
 ```
 
-Uraian kegiatan pada tiap tahap dalam Gambar 3.1 adalah sebagai berikut:
+Rincian kegiatan pada setiap tahap dalam Gambar 3.1 mencakup:
 1. **Identifikasi Masalah dan Studi Literatur:**  
-   Tahap awal dimulai dari pengkajian artikel jurnal, prosiding, dan dokumentasi resmi PostgreSQL terkait masalah latensi kueri transaksional beserta cara kerja internal indeks B-Tree dan indeks *hash*.
+   Penelitian diawali dengan mengkaji artikel jurnal, prosiding, dan dokumentasi resmi PostgreSQL mengenai latensi kueri transaksional serta cara kerja internal indeks B-Tree dan indeks *hash*.
 2. **Perancangan Skema Tabel Transaksional:**  
-   Struktur tabel `transaksi_pembayaran` disusun di dalam PostgreSQL dengan pemilihan tipe data yang sesuai untuk mencatat riwayat pembayaran.
+   Struktur tabel `transaksi_pembayaran` dirancang di PostgreSQL menggunakan tipe data yang sesuai untuk mencatat riwayat pembayaran.
 3. **Pembangkitan Data Sintetis (*Data Generation*):**  
-   Tabel uji diisi data sintetis memakai fungsi bawaan `generate_series()` dengan nilai *seed* acak terkunci (`setseed(0.5)`) untuk masing-masing skenario 100.000, 500.000, dan 1.000.000 baris data, diikuti pemeliharaan `VACUUM ANALYZE`.
+   Tabel uji diisi data sintetis menggunakan fungsi bawaan `generate_series()` dengan nilai *seed* acak terkunci (`setseed(0.5)`) untuk masing-masing skenario 100.000, 500.000, dan 1.000.000 baris data, diikuti pemeliharaan `VACUUM ANALYZE`.
 4. **Implementasi Skenario Pengindeksan:**  
-   Pada tiap tingkatan jumlah baris, tabel diuji bergiliran dalam tiga keadaan, yakni kondisi tanpa indeks (*Sequential Scan*), menggunakan indeks B-Tree, lalu menggunakan indeks *hash*.
+   Pada setiap tingkatan jumlah baris, tabel diuji bergiliran dalam tiga kondisi, yakni tanpa indeks (*Sequential Scan*), menggunakan indeks B-Tree, lalu menggunakan indeks *hash*.
 5. **Eksekusi Kueri Uji dan Pengukuran Metrik:**  
-   Pengujian dijalankan melalui klien `psql` pada mode *single-worker* (`max_parallel_workers_per_gather = 0`) terhadap 5 kunci sampel tetap pada posisi tersebar (1%, 25%, 50%, 75%, dan 99% dari volume data $N$). Setiap kunci melalui 2 kali eksekusi pemanasan (*warm-up*) yang dibuang lalu 5 kali eksekusi terukur menggunakan `EXPLAIN (ANALYZE, BUFFERS)` pada kondisi *warm cache*, dilanjutkan pembacaan ukuran berkas indeks dan tabel utama melalui fungsi `pg_relation_size()`.
+   Pengujian dijalankan melalui klien `psql` pada mode *single-worker* (`max_parallel_workers_per_gather = 0`) terhadap 5 kunci sampel tetap pada posisi tersebar (1%, 25%, 50%, 75%, dan 99% dari volume data $N$). Setiap kunci melalui 2 kali eksekusi pemanasan (*warm-up*) yang dibuang, dilanjutkan 5 kali eksekusi terukur menggunakan `EXPLAIN (ANALYZE, BUFFERS)` pada kondisi *warm cache*, kemudian pembacaan ukuran berkas indeks dan tabel utama melalui `pg_relation_size()`.
 6. **Analisis Komparasi Hasil dan Penarikan Kesimpulan:**  
    Tahap akhir menghitung rata-rata ($\bar{x}$) dan standar deviasi ($s$) waktu eksekusi kueri, persentase penurunan waktu (*speedup*), jalur akses (*Scan Node*), jumlah blok *Shared Buffers Hit* dan *Shared Buffers Read*, serta efisiensi dan rasio ukuran penyimpanan kedua indeks terhadap tabel utama untuk menjawab rumusan masalah penelitian.
 
 ---
 
 ## 3.3 Prosedur Implementasi Lingkungan Uji dan Skenario Eksperimen
-Bagian ini merinci penyiapan perangkat uji beserta konfigurasi PostgreSQL, pembuatan basis data dan tabel SQL, pengisian data sintetis, urutan eksekusi kueri pengambilan data, hingga teknik analisis kuantitatif yang digunakan.
+Bagian ini merinci penyiapan lingkungan uji beserta konfigurasi PostgreSQL, pembuatan skema tabel, pembangkitan data sintetis, skenario pengindeksan, prosedur pengukuran, hingga teknik analisis data.
 
 ### 3.3.1 Spesifikasi Lingkungan Pengujian
-Seluruh proses pembangkitan data sintetis dan pengambilan data pengujian dikerjakan pada satu perangkat komputer yang sama tanpa menjalankan beban aplikasi berat lain di latar belakang. Spesifikasi perangkat keras, perangkat lunak, dan parameter konfigurasi PostgreSQL yang dipakai meliputi:
+Seluruh pembangkitan data sintetis dan pengambilan data dijalankan pada satu komputer uji tanpa beban aplikasi berat lain di latar belakang. Spesifikasi perangkat keras, perangkat lunak, serta parameter konfigurasi PostgreSQL 17.0 yang digunakan meliputi:
 * **Prosesor (CPU):** AMD Ryzen 3 7320U
 * **Memori (RAM):** 8 GB LPDDR5-5500
 * **Media Penyimpanan:** 256 GB SSD M.2 PCIe NVMe
 * **Sistem Operasi:** Windows 11 Home 64-bit
 * **DBMS:** PostgreSQL 17.0
-* **Aplikasi Klien Pengujian Utama:** `psql` (*Command Line Interface*) — digunakan secara eksklusif selama seluruh proses eksekusi kueri dan pengambilan data agar bebas dari konsumsi memori tambahan antarmuka grafis pada perangkat RAM 8 GB.
+* **Aplikasi Klien Pengujian Utama:** `psql` (*Command Line Interface*), digunakan secara eksklusif selama seluruh eksekusi kueri dan pengambilan data agar bebas dari konsumsi memori tambahan antarmuka grafis pada perangkat RAM 8 GB.
 * **Parameter Konfigurasi PostgreSQL 17.0 (`postgresql.conf`):**
   * `shared_buffers`: `[PERLU VERIFIKASI PENULIS: hasil SHOW shared_buffers]`
   * `work_mem`: `[PERLU VERIFIKASI PENULIS: hasil SHOW work_mem]`
   * `effective_cache_size`: `[PERLU VERIFIKASI PENULIS: hasil SHOW effective_cache_size]`
-  * `max_parallel_workers_per_gather` (bawaan server): `[PERLU VERIFIKASI PENULIS: hasil SHOW max_parallel_workers_per_gather]`; pada setiap sesi pengujian ditetapkan secara eksplisit ke **`0`** (`SET max_parallel_workers_per_gather = 0;`) supaya *Sequential Scan*, indeks B-Tree, dan indeks *hash* berjalan setara secara *single-worker* (*apple-to-apple*).
+  * `max_parallel_workers_per_gather` (bawaan server): `[PERLU VERIFIKASI PENULIS: hasil SHOW max_parallel_workers_per_gather]`; pada setiap sesi pengujian ditetapkan secara eksplisit ke **`0`** (`SET max_parallel_workers_per_gather = 0;`) agar *Sequential Scan*, indeks B-Tree, dan indeks *hash* berjalan setara secara *single-worker* (*apple-to-apple*).
 
 ### 3.3.2 Pembuatan Basis Data dan Tabel Transaksional
 Tahap persiapan diawali dengan membuat basis data khusus pengujian beserta tabel `transaksi_pembayaran` melalui perintah SQL berikut:
@@ -103,10 +103,10 @@ CREATE TABLE transaksi_pembayaran (
 );
 ```
 
-Kolom `kode_referensi` sengaja dibuat tanpa klausa `UNIQUE`. Apabila klausa `UNIQUE` dipasang, PostgreSQL otomatis membentuk indeks B-Tree bawaan pada kolom tersebut sehingga skenario tanpa indeks dan skenario indeks *hash* murni tidak bisa dijalankan dengan bersih. Adapun kendala `PRIMARY KEY` pada kolom `id_transaksi` memang membentuk indeks B-Tree bawaan (`transaksi_pembayaran_pkey`), tetapi indeks tersebut tidak terlibat dalam eksekusi kueri pencarian kolom `kode_referensi` dan tidak ikut terhitung saat pengukuran ukuran berkas indeks sekunder melalui fungsi `pg_relation_size('idx_...')`.
+Kolom `kode_referensi` sengaja dirancang tanpa klausa `UNIQUE`. Apabila klausa `UNIQUE` dipasang, PostgreSQL otomatis membentuk indeks B-Tree bawaan pada kolom tersebut sehingga skenario tanpa indeks maupun skenario indeks *hash* murni tidak dapat dijalankan secara terisolasi. Sementara itu, kendala `PRIMARY KEY` pada kolom `id_transaksi` memang membentuk indeks B-Tree bawaan (`transaksi_pembayaran_pkey`), tetapi indeks tersebut tidak terlibat dalam eksekusi kueri pencarian kolom `kode_referensi` dan tidak ikut terhitung saat pengukuran ukuran berkas indeks sekunder melalui fungsi `pg_relation_size('idx_...')`.
 
 ### 3.3.3 Pembangkitan Skema Data Sintetis
-Setelah tabel siap, data sintetis diisikan memakai gabungan fungsi `generate_series()`, `md5()`, dan `random()`. Nilai kolom `kode_referensi` dirangkai dari awalan teks `'TRX-'` yang disambung hasil perhitungan fungsi *hash* MD5 atas nomor urut baris, sehingga tiap baris dipastikan memegang kode unik sepanjang 36 karakter.
+Setelah tabel terbentuk, data sintetis diisikan menggunakan gabungan fungsi `generate_series()`, `md5()`, dan `random()`. Nilai kolom `kode_referensi` dirangkai dari awalan teks `'TRX-'` diikuti hasil perhitungan fungsi *hash* MD5 atas nomor urut baris, sehingga setiap baris memiliki kode unik sepanjang 36 karakter.
 
 Perintah SQL untuk mengisi 1.000.000 baris data sintetis ditulis sebagai berikut:
 
@@ -141,13 +141,13 @@ FROM generate_series(1, 1000000) AS s(i);
 VACUUM ANALYZE transaksi_pembayaran;
 ```
 
-Penghapusan indeks sekunder sebelum `TRUNCATE` memastikan tidak ada indeks dari skenario volume sebelumnya yang tetap aktif ketika proses `INSERT` berjalan. Pemanggilan `SELECT setseed(0.5);` menjaga deret angka acak fungsi `random()` bersifat deterministik apabila eksperimen direplikasi. Pada skenario 100.000 dan 500.000 baris, angka batas atas di dalam `generate_series(1, n)` diganti mengikuti jumlah baris sasaran. Setelah proses `INSERT` selesai, perintah `VACUUM ANALYZE` langsung dijalankan untuk memperbarui statistik katalog `pg_statistic`, membangun *visibility map*, serta menetapkan *hint bits* pada halaman *heap* sebelum *Query Planner* menyusun rencana eksekusi.
+Penghapusan indeks sekunder sebelum `TRUNCATE` memastikan tidak ada indeks dari skenario volume sebelumnya yang tetap aktif ketika `INSERT` berjalan. Pemanggilan `SELECT setseed(0.5);` menjaga deret angka acak fungsi `random()` bersifat deterministik apabila eksperimen direplikasi. Pada skenario 100.000 dan 500.000 baris, angka batas atas pada `generate_series(1, n)` disesuaikan mengikuti jumlah baris sasaran. Setelah `INSERT` selesai, perintah `VACUUM ANALYZE` segera dijalankan untuk memperbarui statistik katalog `pg_statistic`, membangun *visibility map*, serta menetapkan *hint bits* pada halaman *heap* sebelum *Query Planner* menyusun rencana eksekusi.
 
 ### 3.3.4 Implementasi Skenario Pengindeksan
 Agar satu indeks tidak memengaruhi pemilihan jalur akses indeks lainnya, ketiga kondisi diuji bergantian dengan urutan berikut:
 
 **1. Skenario A (Kondisi Tanpa Indeks / *Sequential Scan*)**  
-Seluruh indeks sekunder pada kolom `kode_referensi` dihapus lebih dulu lalu statistik tabel diperbarui supaya eksekutor membaca tabel melalui pemindaian berurutan penuh:
+Seluruh indeks sekunder pada kolom `kode_referensi` dihapus terlebih dahulu, lalu statistik tabel diperbarui agar eksekutor membaca tabel melalui pemindaian berurutan penuh:
 ```sql
 DROP INDEX IF EXISTS idx_btree_kode_ref;
 DROP INDEX IF EXISTS idx_hash_kode_ref;
@@ -156,7 +156,7 @@ ANALYZE transaksi_pembayaran;
 ```
 
 **2. Skenario B (Implementasi Indeks B-Tree)**  
-Indeks B-Tree dibuat pada kolom `kode_referensi` lalu diikuti pembaruan statistik tabel:
+Indeks B-Tree dibuat pada kolom `kode_referensi`, kemudian diikuti pembaruan statistik tabel:
 ```sql
 CREATE INDEX idx_btree_kode_ref 
 ON transaksi_pembayaran USING btree (kode_referensi);
@@ -165,7 +165,7 @@ ANALYZE transaksi_pembayaran;
 ```
 
 **3. Skenario C (Implementasi Indeks *Hash*)**  
-Indeks B-Tree dihapus lebih dulu sebelum indeks *hash* dibentuk pada kolom yang sama:
+Indeks B-Tree dihapus terlebih dahulu sebelum indeks *hash* dibentuk pada kolom yang sama:
 ```sql
 DROP INDEX IF EXISTS idx_btree_kode_ref;
 
@@ -176,13 +176,13 @@ ANALYZE transaksi_pembayaran;
 ```
 
 ### 3.3.5 Prosedur Pengujian dan Pengambilan Data
-Untuk memperoleh pengukuran yang representatif terhadap variasi lintasan halaman daun indeks B-Tree serta distribusi keranjang (*bucket*) indeks *hash*—termasuk potensi benturan (*hash collision*) maupun halaman luapan—pengujian dilakukan terhadap **5 kunci sampel tetap pada posisi persentil tersebar (1%, 25%, 50%, 75%, dan 99% dari total volume baris $N$)** pada masing-masing skenario volume:
+Untuk memperoleh hasil ukur yang mewakili variasi lintasan halaman daun indeks B-Tree serta distribusi keranjang (*bucket*) indeks *hash* (termasuk potensi benturan *hash collision* maupun halaman luapan), pengujian menggunakan **5 kunci sampel tetap pada posisi persentil tersebar (1%, 25%, 50%, 75%, dan 99% dari total volume baris $N$)** pada setiap skenario volume:
 * **Skenario 100.000 baris:** nomor urut baris `1000`, `25000`, `50000`, `75000`, dan `99000` (`'TRX-' || md5('<nomor>')`).
 * **Skenario 500.000 baris:** nomor urut baris `5000`, `125000`, `250000`, `375000`, dan `495000` (`'TRX-' || md5('<nomor>')`).
 * **Skenario 1.000.000 baris:** nomor urut baris `10000`, `250000`, `500000`, `750000`, dan `990000` (`'TRX-' || md5('<nomor>')`).
 
 **1. Pengujian Waktu Eksekusi Kueri (*Execution Time*)**  
-Sebelum pengujian dimulai pada sesi `psql`, paralelisme kueri dinonaktifkan melalui `SET max_parallel_workers_per_gather = 0;` agar *Sequential Scan*, indeks B-Tree, dan indeks *hash* berjalan setara secara *single-worker*. Kueri pencocokan nilai eksak kemudian dijalankan menggunakan `EXPLAIN (ANALYZE, BUFFERS)`:
+Sebelum pengujian dimulai pada sesi `psql`, paralelisme kueri dinonaktifkan melalui `SET max_parallel_workers_per_gather = 0;` agar *Sequential Scan*, indeks B-Tree, dan indeks *hash* berjalan setara secara *single-worker*. Kueri pencocokan nilai eksak lalu dijalankan menggunakan `EXPLAIN (ANALYZE, BUFFERS)`:
 ```sql
 -- Menonaktifkan parallel worker agar perbandingan berjalan single-worker
 SET max_parallel_workers_per_gather = 0;
@@ -197,12 +197,12 @@ SELECT
 FROM transaksi_pembayaran
 WHERE kode_referensi = 'TRX-' || md5('500000');
 ```
-Fungsi `md5()` pada PostgreSQL bersifat `IMMUTABLE`, sehingga ekspresi `'TRX-' || md5('500000')` dievaluasi satu kali sebagai konstanta pada tahap *planning* (*constant folding*) dan tidak dieksekusi ulang pada setiap baris tabel; hal tersebut diverifikasi langsung melalui baris `Index Cond` atau `Filter` pada keluaran rencana eksekusi.
+Fungsi `md5()` pada PostgreSQL bersifat `IMMUTABLE`, sehingga ekspresi `'TRX-' || md5('500000')` dievaluasi satu kali sebagai konstanta pada tahap *planning* (*constant folding*) dan tidak dijalankan ulang pada setiap baris tabel. Kepastian evaluasi tersebut diverifikasi langsung melalui baris `Index Cond` atau `Filter` pada keluaran rencana eksekusi.
 
-Pada setiap kunci sampel, pengujian diawali dengan **2 kali eksekusi pemanasan (*warm-up*) yang hasilnya dibuang** untuk memastikan halaman target telah masuk ke dalam kondisi *warm cache*, dilanjutkan **5 kali eksekusi terukur** secara berurutan (sehingga diperoleh $5 \text{ kunci} \times 5 \text{ pengulangan} = 25$ data ukur per kombinasi skenario volume dan kondisi indeks). Indikator yang dicatat dari setiap eksekusi terukur meliputi jalur akses eksekusi (*Scan Node*), *Planning Time* (ms), *Execution Time* (ms), *Shared Buffers Hit* (blok), dan *Shared Buffers Read* (blok).
+Pada setiap kunci sampel, pengujian diawali dengan **2 kali eksekusi pemanasan (*warm-up*) yang hasilnya dibuang** untuk memastikan halaman target telah masuk ke kondisi *warm cache*, dilanjutkan **5 kali eksekusi terukur** secara berurutan (menghasilkan $5 \text{ kunci} \times 5 \text{ pengulangan} = 25$ data ukur per kombinasi skenario volume dan kondisi indeks). Indikator yang dicatat dari setiap eksekusi terukur meliputi jalur akses eksekusi (*Scan Node*), *Planning Time* (ms), *Execution Time* (ms), *Shared Buffers Hit* (blok), dan *Shared Buffers Read* (blok).
 
 **2. Pengukuran Ukuran Fisik Tabel Utama dan Berkas Indeks (*Index Size*)**  
-Pemakaian ruang penyimpanan fisik tabel utama (sebagai pembanding proporsi *overhead* ruang indeks) serta masing-masing berkas indeks diperiksa melalui kueri katalog sistem berikut:
+Pemakaian ruang penyimpanan fisik tabel utama (sebagai pembanding proporsi *overhead* ruang indeks) beserta masing-masing berkas indeks diperiksa melalui kueri katalog sistem berikut:
 ```sql
 -- Mengukur ukuran fisik tabel utama pada setiap skenario volume
 SELECT
@@ -223,7 +223,7 @@ SELECT
     pg_relation_size('idx_hash_kode_ref') AS ukuran_bytes;
 ```
 
-Hasil pencatatan jalur akses, waktu perencanaan, rata-rata dan standar deviasi waktu eksekusi kueri, akses blok memori (*Shared Buffers Hit* dan *Shared Buffers Read*), serta ukuran berkas indeks kemudian dimasukkan ke dalam tabel rekapitulasi sesuai format pada Tabel 3.2. Ukuran fisik tabel utama `transaksi_pembayaran` pada tiap volume 100.000, 500.000, dan 1.000.000 baris dicatat terpisah sebagai dasar perhitungan rasio ruang simpan indeks.
+Hasil pencatatan jalur akses, waktu perencanaan, rata-rata dan standar deviasi waktu eksekusi kueri, akses blok memori (*Shared Buffers Hit* dan *Shared Buffers Read*), serta ukuran berkas indeks kemudian direkapitulasi mengikuti format Tabel 3.2. Ukuran fisik tabel utama `transaksi_pembayaran` pada setiap volume 100.000, 500.000, dan 1.000.000 baris dicatat terpisah sebagai dasar perhitungan rasio ruang simpan indeks.
 
 **Tabel 3.2 Format Tabel Rekapitulasi Hasil Pengujian Kinerja Indeks**
 

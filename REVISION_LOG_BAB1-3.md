@@ -20,8 +20,8 @@
 | File | Cakupan | Status |
 | :--- | :--- | :--- |
 | `hasil_revisi/02_Bab1_Pendahuluan_Revisi.md` | Bab I Pendahuluan (1.1–1.6) | **Fase 2 Selesai (Committed: `08e4f92`)** |
-| `hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md` | Bab II Landasan Teori (2.1–2.6) | **Fase 2 Selesai** (Menunggu Konfirmasi Lanjut ke Bab III) |
-| `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` | Bab III Metodologi Penelitian (3.1–3.3.6 + 5 blok SQL) | Revisi Substansi Fase 1 Selesai (Antrean Fase 2) |
+| `hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md` | Bab II Landasan Teori (2.1–2.6) | **Fase 2 Selesai (Committed: `080f0d1`)** |
+| `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` | Bab III Metodologi Penelitian (3.1–3.3.6 + 5 blok SQL) | **Fase 2 Selesai** (Menunggu Konfirmasi Sebelum Fase 3) |
 | `hasil_revisi/05_Daftar_Pustaka_Revisi.md` | Daftar Pustaka (13 entri APA 7th ID) | Belum Diubah (Menunggu Fase 4) |
 
 ### Berkas *Read-Only* (Dilarang Diubah)
@@ -56,7 +56,7 @@
 | :---: | :--- | :---: | :--- |
 | **Fase 0** | Repo Auto-Discovery, Git Check & Glosarium | **SELESAI** | Branch `revisi/bab-1-3` aktif; Glosarium & APA 7th ID terkunci. |
 | **Fase 1** | Audit Kelayakan Rancangan (`simulasi-dosen-penguji`) + Revisi Substansi Bab I–III | **SELESAI (Committed: `e900222`)** | Seluruh temuan K-1..K-3, M-1..M-4, dan m-1..m-3 diterapkan dan di-commit lokal di `revisi/bab-1-3`. |
-| **Fase 2** | Naturalisasi & Penghapusan Pola AI (`humanizer-skripsi-id`) | **BERJALAN (Bab I–II Selesai)** | Bab I committed (`08e4f92`); Bab II selesai, menunggu konfirmasi lanjut ke Bab III. |
+| **Fase 2** | Naturalisasi & Penghapusan Pola AI (`humanizer-skripsi-id`) | **SELESAI (Bab I–III; Bab III Menunggu Commit)** | Bab I (`08e4f92`) & Bab II (`080f0d1`) committed; Bab III selesai, menunggu konfirmasi sebelum Fase 3. |
 | **Fase 3** | Audit EYD V & Konsistensi Istilah (`editor-eyd-v`) | **BELUM DIMULAI** | Dieksekusi per bab pasca Fase 2. |
 | **Fase 4** | Audit Sitasi & Checklist Eksekusi Bab 4 (`audit-sitasi`) | **BELUM DIMULAI** | Meliputi audit 13 referensi + Checklist Eksekusi Bab 4. |
 
@@ -105,7 +105,13 @@
   4. Mengurangi konstruksi klise pembuka/definisi dan deret tiga contoh berulang (*Rule of Three*) pada Subbab 2.4 tanpa mengurangi ketajaman penjelasan teknis.
   5. Menjaga utuh seluruh materi tambahan Fase 1 (`VACUUM ANALYZE`, `pg_statistic`, *visibility map*, *hint bits*, indeks implisit `PRIMARY KEY`/`UNIQUE`, *warm/cold cache*, *ring buffer* 256 KB, `pg_relation_size()` vs. `pg_indexes_size()`), kejelasan WAL *crash-safe*, seluruh sitasi, notasi kompleksitas, rujukan Gambar 2.1–2.2, serta istilah Glosarium Terkunci.
   - *Usulan pesan commit:* `style(bab2): naturalisasi gaya bahasa akademik dan hapus pola AI (Fase 2)`
-- **Bab III (`hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md`):** Menunggu konfirmasi lanjut.
+- **Bab III (`hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md`) — SELESAI:**
+  1. Menghapus seluruh tanda pisah panjang (`—`) pada Subbab 3.3.1 (keterangan `psql`) dan Subbab 3.3.5 (keterangan distribusi *bucket* dan *hash collision*) serta menggantinya dengan koma dan tanda kurung baku.
+  2. Mengganti seluruh bentuk kasual (`tiap` $\rightarrow$ `setiap` di Subbab 3.2 & 3.3.3–3.3.5; `bisa` $\rightarrow$ `dapat` di Subbab 3.3.2; `lebih dulu` $\rightarrow$ `terlebih dahulu` di Subbab 3.3.4; `memegang` $\rightarrow$ `memiliki` di Subbab 3.3.3).
+  3. Menghapus pembuka/transisi kaku (`Adapun...`, `adalah sebagai berikut:`) dan tautologi/pleonasme prosedural (`Tahap awal dimulai dari pengkajian...`, `satu perangkat komputer yang sama`, `dibangkitkan sendiri... milik instansi atau perusahaan luar`).
+  4. Memecah kalimat maraton pada Variabel Kontrol (Subbab 3.1.3), paragraf penjelasan `kode_referensi` (Subbab 3.1.1), dan penjelasan *constant folding* `md5()` (Subbab 3.3.5) untuk variasi ritme yang lugas.
+  5. Menjaga 100% utuh bit-per-bit seluruh Zona Kebal Bab III: 5 blok kode SQL *inline*, Tabel 3.1, Tabel 3.2, Gambar 3.1 (`image/3.2.jpg`), 6 rumus LaTeX Subbab 3.3.6, spesifikasi perangkat keras/lunak, parameter protokol uji, dan 4 placeholder `[PERLU VERIFIKASI PENULIS: ...]`.
+  - *Usulan pesan commit:* `style(bab3): naturalisasi gaya bahasa akademik dan hapus pola AI (Fase 2)`
 
 ---
 
