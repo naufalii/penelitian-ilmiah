@@ -6,7 +6,7 @@ Penelitian ini menggunakan metode kuantitatif eksperimental melalui pengujian la
 
 Pemilihan data sintetis bertumpu pada dua pertimbangan praktis:
 1. **Perlindungan Privasi dan Kerahasiaan Data:**  
-   Rekaman transaksi asli pada layanan pembayaran maupun platform *e-commerce* memuat identitas pelanggan dan rincian finansial yang dilindungi aturan privasi, sehingga tidak dapat digunakan secara terbuka untuk eksperimen akademik.
+   Rekaman transaksi asli pada layanan pembayaran maupun platform *e-commerce* memuat identitas pelanggan dan rincian finansial yang dilindungi aturan privasi sehingga tidak dapat digunakan secara terbuka untuk eksperimen akademik.
 2. **Keterukuran dan Skalabilitas Pengujian:**  
    Pembangkitan data melalui skrip memungkinkan jumlah baris serta sebaran nilai diatur sesuai rancangan eksperimen. Ukuran tabel dapat ditingkatkan dari 100.000 menjadi 500.000 hingga 1.000.000 baris untuk mengamati perbandingan kinerja indeks B-Tree dengan kompleksitas waktu $O(\log n)$ dan indeks *hash* dengan kompleksitas waktu $O(1)$.
 
@@ -37,7 +37,7 @@ Variabel yang diamati dalam eksperimen ini terbagi atas tiga kelompok:
 1. **Variabel Bebas (*Independent Variables*):**  
    Perlakuan yang diubah selama eksperimen mencakup kondisi indeks pada kolom `kode_referensi` (Tanpa Indeks / *Sequential Scan*, indeks B-Tree, dan indeks *hash*) serta jumlah baris tabel (100.000, 500.000, dan 1.000.000 baris).
 2. **Variabel Terikat (*Dependent Variables*) dan Metrik Pendukung:**  
-   * **Variabel Terikat Utama:** Hasil ukur inti untuk menjawab rumusan masalah meliputi waktu eksekusi kueri (*Execution Time*) dalam satuan milidetik (ms) dan ukuran fisik berkas indeks (*Index Size*) dalam satuan Megabyte (MB) atau *byte* beserta proporsinya terhadap ukuran fisik tabel utama.
+   * **Variabel Terikat Utama:** Hasil ukur inti untuk menjawab rumusan masalah meliputi waktu eksekusi kueri (*Execution Time*) dalam satuan milidetik (ms) dan ukuran fisik berkas indeks (*Index Size*) dalam satuan *megabyte* (MB) atau *byte* beserta proporsinya terhadap ukuran fisik tabel utama.
    * **Metrik Pendukung Diagnostik:** Indikator teknis pelengkap dari keluaran `EXPLAIN (ANALYZE, BUFFERS)` yang dicatat untuk memverifikasi perilaku *Query Optimizer* dan memori meliputi *Planning Time* (ms), *Shared Buffers Hit* (blok), *Shared Buffers Read* (blok), serta jalur akses eksekusi (*Scan Node*).
 3. **Variabel Kontrol (*Controlled Variables*):**  
    Faktor yang dijaga tetap sepanjang pengambilan data mencakup spesifikasi perangkat keras komputer uji, sistem operasi Windows 11 Home 64-bit, serta PostgreSQL 17.0 beserta konfigurasi memorinya (`shared_buffers`, `work_mem`, `effective_cache_size`). Kontrol lingkungan juga meliputi penetapan eksekusi sesi tunggal (`max_parallel_workers_per_gather = 0`), klien eksekusi tunggal `psql` (*Command Line Interface*), skema tabel `transaksi_pembayaran`, *seed* pembangkit angka acak (`setseed(0.5)`), protokol pemanasan (*warm-up*) pada kondisi *warm cache*, dan sintaks kueri `SELECT`.
@@ -106,7 +106,7 @@ CREATE TABLE transaksi_pembayaran (
 Kolom `kode_referensi` sengaja dirancang tanpa klausa `UNIQUE`. Apabila klausa `UNIQUE` dipasang, PostgreSQL otomatis membentuk indeks B-Tree bawaan pada kolom tersebut sehingga skenario tanpa indeks maupun skenario indeks *hash* murni tidak dapat dijalankan secara terisolasi. Sementara itu, kendala `PRIMARY KEY` pada kolom `id_transaksi` memang membentuk indeks B-Tree bawaan (`transaksi_pembayaran_pkey`), tetapi indeks tersebut tidak terlibat dalam eksekusi kueri pencarian kolom `kode_referensi` dan tidak ikut terhitung saat pengukuran ukuran berkas indeks sekunder melalui fungsi `pg_relation_size('idx_...')`.
 
 ### 3.3.3 Pembangkitan Skema Data Sintetis
-Setelah tabel terbentuk, data sintetis diisikan menggunakan gabungan fungsi `generate_series()`, `md5()`, dan `random()`. Nilai kolom `kode_referensi` dirangkai dari awalan teks `'TRX-'` diikuti hasil perhitungan fungsi *hash* MD5 atas nomor urut baris, sehingga setiap baris memiliki kode unik sepanjang 36 karakter.
+Setelah tabel terbentuk, data sintetis diisikan menggunakan gabungan fungsi `generate_series()`, `md5()`, dan `random()`. Nilai kolom `kode_referensi` dirangkai dari awalan teks `'TRX-'` diikuti hasil perhitungan fungsi *hash* MD5 atas nomor urut baris sehingga setiap baris memiliki kode unik sepanjang 36 karakter.
 
 Perintah SQL untuk mengisi 1.000.000 baris data sintetis ditulis sebagai berikut:
 
@@ -197,7 +197,7 @@ SELECT
 FROM transaksi_pembayaran
 WHERE kode_referensi = 'TRX-' || md5('500000');
 ```
-Fungsi `md5()` pada PostgreSQL bersifat `IMMUTABLE`, sehingga ekspresi `'TRX-' || md5('500000')` dievaluasi satu kali sebagai konstanta pada tahap *planning* (*constant folding*) dan tidak dijalankan ulang pada setiap baris tabel. Kepastian evaluasi tersebut diverifikasi langsung melalui baris `Index Cond` atau `Filter` pada keluaran rencana eksekusi.
+Fungsi `md5()` pada PostgreSQL bersifat `IMMUTABLE` sehingga ekspresi `'TRX-' || md5('500000')` dievaluasi satu kali sebagai konstanta pada tahap *planning* (*constant folding*) dan tidak dijalankan ulang pada setiap baris tabel. Kepastian evaluasi tersebut diverifikasi langsung melalui baris `Index Cond` atau `Filter` pada keluaran rencana eksekusi.
 
 Pada setiap kunci sampel, pengujian diawali dengan **2 kali eksekusi pemanasan (*warm-up*) yang hasilnya dibuang** untuk memastikan halaman target telah masuk ke kondisi *warm cache*, dilanjutkan **5 kali eksekusi terukur** secara berurutan (menghasilkan $5 \text{ kunci} \times 5 \text{ pengulangan} = 25$ data ukur per kombinasi skenario volume dan kondisi indeks). Indikator yang dicatat dari setiap eksekusi terukur meliputi jalur akses eksekusi (*Scan Node*), *Planning Time* (ms), *Execution Time* (ms), *Shared Buffers Hit* (blok), dan *Shared Buffers Read* (blok).
 
@@ -223,7 +223,7 @@ SELECT
     pg_relation_size('idx_hash_kode_ref') AS ukuran_bytes;
 ```
 
-Hasil pencatatan jalur akses, waktu perencanaan, rata-rata dan standar deviasi waktu eksekusi kueri, akses blok memori (*Shared Buffers Hit* dan *Shared Buffers Read*), serta ukuran berkas indeks kemudian direkapitulasi mengikuti format Tabel 3.2. Ukuran fisik tabel utama `transaksi_pembayaran` pada setiap volume 100.000, 500.000, dan 1.000.000 baris dicatat terpisah sebagai dasar perhitungan rasio ruang simpan indeks.
+Hasil pencatatan jalur akses, waktu perencanaan, rata-rata dan standar deviasi waktu eksekusi kueri, akses blok memori (*Shared Buffers Hit* dan *Shared Buffers Read*), serta ukuran berkas indeks kemudian direkapitulasi mengikuti format Tabel 3.2. Ukuran fisik tabel utama `transaksi_pembayaran` pada setiap volume 100.000, 500.000, dan 1.000.000 baris dicatat terpisah sebagai dasar perhitungan rasio ruang penyimpanan indeks.
 
 **Tabel 3.2 Format Tabel Rekapitulasi Hasil Pengujian Kinerja Indeks**
 
@@ -243,7 +243,7 @@ Hasil pencatatan jalur akses, waktu perencanaan, rata-rata dan standar deviasi w
 Data hasil pengujian pada Tabel 3.2 dianalisis secara kuantitatif deskriptif melalui empat langkah perhitungan berikut:
 
 1. **Rata-rata ($\bar{x}$) dan Standar Deviasi ($s$) Waktu Eksekusi:**  
-   Untuk setiap kombinasi volume data dan kondisi indeks, rata-rata dan sebaran simpangan waktu eksekusi dihitung dari $m = 25$ hasil eksekusi terukur ($5 \text{ kunci sampel} \times 5 \text{ pengulangan}$ pasca *warm-up*):
+   Untuk setiap kombinasi volume data dan kondisi indeks, rata-rata dan sebaran simpangan waktu eksekusi dihitung dari $m = 25$ hasil eksekusi terukur ($5 \text{ kunci sampel} \times 5 \text{ pengulangan}$ pasca-*warm-up*):
    $$\bar{x} = \frac{1}{m} \sum_{k=1}^{m} t_k$$
    $$s = \sqrt{\frac{1}{m - 1} \sum_{k=1}^{m} (t_k - \bar{x})^2}$$
    dengan $t_k$ menyatakan *Execution Time* pada pengukuran ke-$k$ dalam satuan milidetik (ms). Nilai standar deviasi $s$ digunakan untuk menilai kestabilan pengukuran serta mengidentifikasi potensi fluktuasi latar belakang sistem operasi.
@@ -260,4 +260,4 @@ Data hasil pengujian pada Tabel 3.2 dianalisis secara kuantitatif deskriptif mel
    dengan $S_{\text{B-Tree}}$, $S_{\text{Hash}}$, dan $S_{\text{tabel}}$ masing-masing menunjukkan ukuran fisik dalam satuan *byte*.
 
 4. **Analisis Diagnostik Jalur Akses dan Blok Memori:**  
-   Kesesuaian *Scan Node* aktual (`Seq Scan` vs `Index Scan`) bersama perbandingan jumlah blok *Shared Buffers Hit* dan *Shared Buffers Read* dianalisis untuk menjelaskan faktor teknis di balik perbedaan waktu eksekusi pada Bab IV.
+   Kesesuaian *Scan Node* aktual (`Seq Scan` vs. `Index Scan`) bersama perbandingan jumlah blok *Shared Buffers Hit* dan *Shared Buffers Read* dianalisis untuk menjelaskan faktor teknis di balik perbedaan waktu eksekusi pada Bab IV.

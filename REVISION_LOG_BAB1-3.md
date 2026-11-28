@@ -20,8 +20,8 @@
 | File | Cakupan | Status |
 | :--- | :--- | :--- |
 | `hasil_revisi/02_Bab1_Pendahuluan_Revisi.md` | Bab I Pendahuluan (1.1–1.6) | **Fase 3 Selesai (Committed: `cf0d4b6`)** |
-| `hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md` | Bab II Landasan Teori (2.1–2.6) | **Fase 3 Selesai** (Menunggu Konfirmasi Lanjut ke Bab III) |
-| `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` | Bab III Metodologi Penelitian (3.1–3.3.6 + 5 blok SQL) | Fase 2 Selesai (Committed: `9f1a6e4`; Antrean Fase 3) |
+| `hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md` | Bab II Landasan Teori (2.1–2.6) | **Fase 3 Selesai (Committed: `f2fe4a9`)** |
+| `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` | Bab III Metodologi Penelitian (3.1–3.3.6 + 7 blok SQL) | **Fase 3 Selesai** (Menunggu Konfirmasi Sebelum Fase 4) |
 | `hasil_revisi/05_Daftar_Pustaka_Revisi.md` | Daftar Pustaka (13 entri APA 7th ID) | Belum Diubah (Menunggu Fase 4) |
 
 ### Berkas *Read-Only* (Dilarang Diubah)
@@ -57,7 +57,7 @@
 | **Fase 0** | Repo Auto-Discovery, Git Check & Glosarium | **SELESAI** | Branch `revisi/bab-1-3` aktif; Glosarium & APA 7th ID terkunci. |
 | **Fase 1** | Audit Kelayakan Rancangan (`simulasi-dosen-penguji`) + Revisi Substansi Bab I–III | **SELESAI (Committed: `e900222`)** | Seluruh temuan K-1..K-3, M-1..M-4, dan m-1..m-3 diterapkan dan di-commit lokal di `revisi/bab-1-3`. |
 | **Fase 2** | Naturalisasi & Penghapusan Pola AI (`humanizer-skripsi-id`) | **SELESAI (Bab I–III Committed)** | Bab I (`08e4f92`), Bab II (`080f0d1`), dan Bab III (`9f1a6e4`) committed lokal di `revisi/bab-1-3`. |
-| **Fase 3** | Audit EYD V & Konsistensi Istilah (`editor-eyd-v`) | **BERJALAN (Bab I–II Selesai)** | Bab I committed (`cf0d4b6`); Bab II selesai, menunggu konfirmasi lanjut ke Bab III. |
+| **Fase 3** | Audit EYD V & Konsistensi Istilah (`editor-eyd-v`) | **SELESAI (Bab I–III; Bab III Menunggu Commit)** | Bab I (`cf0d4b6`) & Bab II (`f2fe4a9`) committed; Bab III selesai, menunggu konfirmasi sebelum Fase 4. |
 | **Fase 4** | Audit Sitasi & Checklist Eksekusi Bab 4 (`audit-sitasi`) | **BELUM DIMULAI** | Meliputi audit 13 referensi + Checklist Eksekusi Bab 4. |
 
 ---
@@ -125,8 +125,14 @@
   1. Mengoreksi kapitalisasi & huruf miring satuan asing di tengah kalimat: `8 Kilobyte (KB)` $\rightarrow$ `8 *kilobyte* (KB)` (Subbab 2.1 baris 7) dan `Kilobyte (KB) atau Megabyte (MB)` $\rightarrow$ `*kilobyte* (KB) atau *megabyte* (MB)` (Subbab 2.5 baris 63).
   2. Menghapus tanda koma sebelum konjungsi subordinatif akibat `sehingga` pada 6 lokasi lintas Bab II (Subbab 2.1 baris 9, Subbab 2.3 baris 34, Subbab 2.4 baris 46 & 48 [2x], dan Subbab 2.5 baris 61).
   3. Mengubah diksi `lebih dulu` $\rightarrow$ `terlebih dahulu` (Subbab 2.1 baris 9) dan menyeragamkan `ruang simpan` $\rightarrow$ `ruang penyimpanan` (Subbab 2.3 baris 34) sesuai Global Terminology Lock.
-  - *Usulan pesan commit:* `style(bab2): audit EYD V dan penyelarasan glosarium (Fase 3)`
-- **Bab III (`hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md`):** Menunggu konfirmasi lanjut.
+  - *Usulan pesan commit:* `style(bab2): audit EYD V dan penyelarasan glosarium (Fase 3)` *(Committed: `f2fe4a9`)*
+- **Bab III (`hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md`) — SELESAI (7 koreksi EYD V & Glosarium):**
+  1. Menghapus tanda koma sebelum konjungsi subordinatif akibat `sehingga` pada 3 lokasi (Subbab 3.1 baris 9, Subbab 3.3.3 baris 109, dan Subbab 3.3.5 baris 200).
+  2. Mengoreksi kapitalisasi & huruf miring satuan asing di tengah kalimat: `satuan Megabyte (MB) atau *byte*` $\rightarrow$ `satuan *megabyte* (MB) atau *byte*` (Subbab 3.1.3 baris 40).
+  3. Menyeragamkan `rasio ruang simpan indeks` $\rightarrow$ `rasio ruang penyimpanan indeks` (Subbab 3.3.5 baris 226) sesuai Global Terminology Lock #8.
+  4. Menggabungkan bentuk terikat `pasca-` dengan istilah asing miring memakai tanda hubung: `pasca *warm-up*` $\rightarrow$ `pasca-*warm-up*` (Subbab 3.3.6 baris 246).
+  5. Menambahkan tanda titik pada singkatan umum `vs` $\rightarrow$ `vs.` (Subbab 3.3.6 baris 263).
+  - *Usulan pesan commit:* `style(bab3): audit EYD V dan penyelarasan glosarium (Fase 3)`
 
 ---
 
