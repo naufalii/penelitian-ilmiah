@@ -53,8 +53,8 @@ Karena setiap entri hanya memuat kode 4 *byte*, ukuran fisik berkas indeks *hash
 Waktu eksekusi kueri perlu diukur langsung di sisi mesin basis data agar hasilnya bebas dari jeda jaringan aplikasi klien (Dombrovskaya dkk., 2021). Pada basis data relasional, pemeriksaan rencana eksekusi kueri dilakukan menggunakan perintah `EXPLAIN`. Keluaran perintah tersebut memastikan apakah *Query Optimizer* benar-benar memanfaatkan indeks yang terpasang atau tetap memindai tabel penuh (Yusfa dkk., 2025).
 
 Di PostgreSQL, pengukuran waktu aktual memakai sintaks `EXPLAIN (ANALYZE, BUFFERS)`. Opsi `ANALYZE` menjalankan kueri sampai selesai dan menampilkan dua durasi utama dalam milidetik (The PostgreSQL Global Development Group, 2025):
-1. ***Planning Time*:** Lama waktu yang dipakai *Query Optimizer* untuk membaca statistik tabel dan menyusun rencana eksekusi termurah.
-2. ***Execution Time*:** Durasi aktual sejak eksekutor memindai indeks serta mengambil halaman tabel hingga seluruh baris hasil selesai dikirim.
+1. ***Planning Time***: Lama waktu yang dipakai *Query Optimizer* untuk membaca statistik tabel dan menyusun rencana eksekusi termurah.
+2. ***Execution Time***: Durasi aktual sejak eksekutor memindai indeks serta mengambil halaman tabel hingga seluruh baris hasil selesai dikirim.
 
 Opsi `BUFFERS` melacak pembacaan blok memori 8 KB pada *Shared Buffers* (Rogov, 2023). Indikator *shared hit* menghitung blok yang langsung ditemukan di RAM dalam *Shared Buffers*, sedangkan *shared read* menghitung blok yang harus diambil dari *cache* sistem operasi atau media penyimpanan fisik.
 

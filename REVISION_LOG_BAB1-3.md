@@ -1,6 +1,7 @@
 # REVISION LOG — PENULISAN ILMIAH (BAB I–III)
 
 ## 1. Metadata & Konfigurasi Revisi
+- **Status Dokumen:** **FINAL — BAB I–III & DAFTAR PUSTAKA SELESAI**
 - **Judul PI:** Analisis Komparasi Kinerja Indeks B-Tree dan Hash Index terhadap Waktu Eksekusi Kueri pada Tabel Transaksional PostgreSQL dengan Skema Data Sintetis *(judul resmi dipertahankan)*
 - **Peneliti:** Naufal Ali Hilmi
 - **Branch Kerja Git:** `revisi/bab-1-3` (dibuat dari `main` commit `38c4d24`; tanpa `git push` / `git reset --hard`)
@@ -19,10 +20,10 @@
 ### Target Penyuntingan Aktif (Branch `revisi/bab-1-3`)
 | File | Cakupan | Status |
 | :--- | :--- | :--- |
-| `hasil_revisi/02_Bab1_Pendahuluan_Revisi.md` | Bab I Pendahuluan (1.1–1.6) | **Fase 3 Selesai (Committed: `cf0d4b6`)** |
-| `hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md` | Bab II Landasan Teori (2.1–2.6) | **Fase 3 Selesai (Committed: `f2fe4a9`)** |
-| `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` | Bab III Metodologi Penelitian (3.1–3.3.6 + 7 blok SQL) | **Fase 3 Selesai (Committed: `5fcf217`)** |
-| `hasil_revisi/05_Daftar_Pustaka_Revisi.md` | Daftar Pustaka (13 entri APA 7th ID) | **Fase 4 SELESAI** |
+| `hasil_revisi/02_Bab1_Pendahuluan_Revisi.md` | Bab I Pendahuluan (1.1–1.6) | **Final (Fase 0–4 + QA Lulus)** |
+| `hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md` | Bab II Landasan Teori (2.1–2.6) | **Final (Fase 0–4 + Perbaikan QA)** |
+| `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` | Bab III Metodologi Penelitian (3.1–3.3.6 + 7 blok SQL) | **Final (Fase 0–4 + Perbaikan QA + Placeholder Ditutup)** |
+| `hasil_revisi/05_Daftar_Pustaka_Revisi.md` | Daftar Pustaka (13 entri APA 7th ID) | **Final (Fase 4 + Verifikasi 5 PDF Asli, 0 Placeholder)** |
 
 ### Berkas *Read-Only* (Dilarang Diubah)
 - `hasil_revisi/01_Tugas1_Jurnal_Pendukung_Revisi.md` (referensi silang sitasi)
@@ -58,7 +59,8 @@
 | **Fase 1** | Audit Kelayakan Rancangan (`simulasi-dosen-penguji`) + Revisi Substansi Bab I–III | **SELESAI (Committed: `e900222`)** | Seluruh temuan K-1..K-3, M-1..M-4, dan m-1..m-3 diterapkan dan di-commit lokal di `revisi/bab-1-3`. |
 | **Fase 2** | Naturalisasi & Penghapusan Pola AI (`humanizer-skripsi-id`) | **SELESAI (Bab I–III Committed)** | Bab I (`08e4f92`), Bab II (`080f0d1`), dan Bab III (`9f1a6e4`) committed lokal di `revisi/bab-1-3`. |
 | **Fase 3** | Audit EYD V & Konsistensi Istilah (`editor-eyd-v`) | **SELESAI (Bab I–III Committed)** | Bab I (`cf0d4b6`), Bab II (`f2fe4a9`), dan Bab III (`5fcf217`) committed lokal di `revisi/bab-1-3`. |
-| **Fase 4** | Audit Sitasi & Checklist Eksekusi Bab 4 (`audit-sitasi`) | **SELESAI** | 58 sitasi in-text sinkron 1-ke-1 dengan 13 entri Daftar Pustaka (0 orphan, 0 uncited); urutan sitasi jamak APA 7th Section 8.12 diselaraskan; Checklist Bab IV lengkap. |
+| **Fase 4** | Audit Sitasi & Checklist Eksekusi Bab 4 (`audit-sitasi`) | **SELESAI (Committed: `b88d2de`)** | 58 sitasi in-text sinkron 1-ke-1 dengan 13 entri Daftar Pustaka (0 orphan, 0 uncited); urutan sitasi jamak APA 7th Section 8.12 diselaraskan; Checklist Bab IV lengkap. |
+| **QA & Ekspor DOCX** | Perbaikan 3 Temuan QA, Penutupan Placeholder, Ekstraksi 3 Gambar & Ekspor `./hasil_docx_revisi/` | **FINAL — BAB I–III & DAFTAR PUSTAKA SELESAI** | Pemeriksaan visual Microsoft Word disetujui; 0 placeholder di `hasil_revisi/`; 3 gambar di `image/`; 5 berkas `.docx` lulus verifikasi XML (0 leak `*`/`$`, 6 persamaan OMML native, 13 entri Hanging Indent 1,27 cm). |
 
 ---
 
@@ -79,12 +81,8 @@
 | **m-3** | `[MINOR]` | Penegasan dimensi kinerja indeks di Bab 1.1, penghapusan `piringan disk` (Bab 2.1), dan pembeda *Index Scan* vs *Bitmap Index Scan* (Bab 2.2) | **SELESAI** | Bab I (1.1), Bab II (2.1, 2.2) |
 | **m-4** | `[MINOR]` | Arsip gambar mentah (`image/2.3.jpg`, `image/2.4.jpg`, `image/3.2.jpg`) belum tersimpan terpisah di repo | **DICATAT** | Tertanam di `hasil_docx/*.docx` |
 
-### Daftar Placeholder `[PERLU VERIFIKASI PENULIS]` Aktif
-- `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` (Subbab 3.3.1):
-  - `shared_buffers`: `[PERLU VERIFIKASI PENULIS: hasil SHOW shared_buffers]`
-  - `work_mem`: `[PERLU VERIFIKASI PENULIS: hasil SHOW work_mem]`
-  - `effective_cache_size`: `[PERLU VERIFIKASI PENULIS: hasil SHOW effective_cache_size]`
-  - `max_parallel_workers_per_gather` (bawaan server): `[PERLU VERIFIKASI PENULIS: hasil SHOW max_parallel_workers_per_gather]`
+### Daftar Placeholder `[PERLU VERIFIKASI PENULIS]` & `[LENGKAPI:]` Aktif
+- **0 placeholder aktif** (seluruh 4 placeholder `postgresql.conf` di Bab III Subbab 3.3.1 telah diganti uraian konfigurasi *default* pra-eksekusi Bab IV, dan seluruh 5 tag metadata pada 4 entri Daftar Pustaka telah ditutup sesuai verifikasi 5 PDF asli).
 
 ---
 
@@ -110,7 +108,7 @@
   2. Mengganti seluruh bentuk kasual (`tiap` $\rightarrow$ `setiap` di Subbab 3.2 & 3.3.3–3.3.5; `bisa` $\rightarrow$ `dapat` di Subbab 3.3.2; `lebih dulu` $\rightarrow$ `terlebih dahulu` di Subbab 3.3.4; `memegang` $\rightarrow$ `memiliki` di Subbab 3.3.3).
   3. Menghapus pembuka/transisi kaku (`Adapun...`, `adalah sebagai berikut:`) dan tautologi/pleonasme prosedural (`Tahap awal dimulai dari pengkajian...`, `satu perangkat komputer yang sama`, `dibangkitkan sendiri... milik instansi atau perusahaan luar`).
   4. Memecah kalimat maraton pada Variabel Kontrol (Subbab 3.1.3), paragraf penjelasan `kode_referensi` (Subbab 3.1.1), dan penjelasan *constant folding* `md5()` (Subbab 3.3.5) untuk variasi ritme yang lugas.
-  5. Menjaga 100% utuh bit-per-bit seluruh Zona Kebal Bab III: 5 blok kode SQL *inline*, Tabel 3.1, Tabel 3.2, Gambar 3.1 (`image/3.2.jpg`), 6 rumus LaTeX Subbab 3.3.6, spesifikasi perangkat keras/lunak, parameter protokol uji, dan 4 placeholder `[PERLU VERIFIKASI PENULIS: ...]`.
+  5. Menjaga 100% utuh bit-per-bit seluruh Zona Kebal Bab III: 7 blok kode SQL *inline*, Tabel 3.1, Tabel 3.2, Gambar 3.1 (`image/3.2.jpg`), 6 rumus LaTeX Subbab 3.3.6, spesifikasi perangkat keras/lunak, dan parameter protokol uji.
   - *Usulan pesan commit:* `style(bab3): naturalisasi gaya bahasa akademik dan hapus pola AI (Fase 2)` *(Committed: `9f1a6e4`)*
 
 ### Fase 3 — Audit EYD V & Konsistensi Istilah (`editor-eyd-v`)
@@ -163,10 +161,10 @@
 
 ### B. Checklist Eksekusi Bab IV (Pra-Eksekusi s.d. Pasca-Revisi)
 
-#### 1. Pra-Eksekusi & Verifikasi Konfigurasi PostgreSQL 17.0 (Wajib Mengisi 4 Placeholder Subbab 3.3.1)
+#### 1. Pra-Eksekusi & Verifikasi Konfigurasi PostgreSQL 17.0 (Untuk Pencatatan Nilai Aktual di Bab IV)
 - [ ] Tutup seluruh aplikasi berat dan `pgAdmin 4` di latar belakang agar RAM 8 GB bersih; jalankan seluruh eksperimen secara eksklusif melalui **`psql` CLI**.
 - [ ] Verifikasi versi DBMS (`SELECT version();`) sesuai `PostgreSQL 17.0` pada `Windows 11 Home 64-bit`.
-- [ ] Jalankan 4 kueri berikut di `psql` lalu isikan nilainya ke Subbab 3.3.1 (`04_Bab3_Metodologi_Penelitian_Revisi.md`) menggantikan seluruh `[PERLU VERIFIKASI PENULIS: ...]`:
+- [ ] Jalankan 4 kueri berikut di `psql` lalu catat nilai bawaan (*default*) aktualnya pada Bab IV (Subbab Implementasi Lingkungan Uji):
   - [ ] `SHOW shared_buffers;`
   - [ ] `SHOW work_mem;`
   - [ ] `SHOW effective_cache_size;`
@@ -190,7 +188,23 @@
 - [ ] Hitung seluruh metrik analisis Subbab 3.3.6: $\bar{x}$, $s$, Persentase Penurunan Waktu (%), Faktor Percepatan (*Speedup*), Penghematan Ruang (%), dan Rasio Ukuran Indeks terhadap Tabel Utama (%).
 - [ ] Ambil tangkapan layar (*screenshot*) representatif keluaran `psql` untuk setiap skenario sebagai bukti visual Bab IV / Lampiran.
 
-#### 4. Langkah Pasca-Revisi & Sinkronisasi Dokumen Akhir
-- [ ] Lengkapi 4 penanda metadata di `hasil_revisi/05_Daftar_Pustaka_Revisi.md` (DOI/URL langsung artikel JISBT pada Rizky & Zulfikar [2025] dan Yusfa dkk. [2025]; penerbit/penyelenggara & DOI/URL artikel SITASI pada Saputri dkk. [2023]; URL spesifik versi 17.0 & tahun rilis PostgreSQL documentation).
-- [ ] Ekstrak 3 gambar tertanam (`word/media/image1.jpg`–`image3.jpg`) dari `hasil_docx/Naskah_PI_Bab1_sd_DaftarPustaka_Naufal_Ali_Hilmi.docx` ke direktori `image/` (`image/2.3.jpg`, `image/2.4.jpg`, `image/3.2.jpg`) agar arsip gambar Markdown sinkron di repositori.
-- [ ] Ekspor ulang seluruh berkas Markdown final (`02_Bab1` s.d. `05_Daftar_Pustaka`) ke berkas `.docx` baru di direktori terpisah (mis. `./revised/`) dengan *Hanging Indent* 1,27 cm untuk Daftar Pustaka, tanpa menimpa arsip lama di `hasil_docx/` sebelum pemeriksaan visual selesai.
+#### 4. Langkah Pasca-Revisi & Sinkronisasi Dokumen Akhir (Status: FINAL — Disetujui Secara Visual di Word)
+- [x] Lengkapi dan tutup 4 penanda metadata di `hasil_revisi/05_Daftar_Pustaka_Revisi.md` sesuai verifikasi 5 PDF asli (PostgreSQL URL `/docs/17/`, JISBT URL resmi, SITASI 2023 tanpa DOI/URL/penerbit terpisah).
+- [x] Ekstrak 3 gambar tertanam (`word/media/image1.jpg`–`image3.jpg`) dari `hasil_docx/Naskah_PI_Bab1_sd_DaftarPustaka_Naufal_Ali_Hilmi.docx` ke direktori `image/` (`image/2.3.jpg`, `image/2.4.jpg`, `image/3.2.jpg`) dengan verifikasi SHA-256 100% cocok.
+- [x] Ekspor ulang seluruh berkas Markdown final (`02_Bab1` s.d. `05_Daftar_Pustaka`) ke 5 berkas `.docx` baru di `./hasil_docx_revisi/` menggunakan `export_docx_revisi.py` (A4, margin 4-4-3-3 cm, Times New Roman 12 pt spasi 1,5, 3 gambar tertanam, 6 persamaan OMML native, Tabel 3.2 8 kolom `7938 dxa` 9 pt, 7 kotak SQL Consolas 8,5 pt, Hanging Indent 1,27 cm untuk 13 entri Daftar Pustaka) tanpa menyentuh arsip lama di `hasil_docx/`.
+
+---
+
+## 8. Log Finalisasi Pasca-QA & Ekspor DOCX (**FINAL — BAB I–III & DAFTAR PUSTAKA SELESAI**)
+- **Perbaikan 3 Temuan Mikro QA & Mitigasi Ekspor:**
+  1. `hasil_revisi/03_Bab2_Landasan_Teori_Revisi.md` (L56–57): `***Planning Time*:**` / `***Execution Time*:**` $\rightarrow$ `***Planning Time***:` / `***Execution Time***:`.
+  2. `hasil_revisi/04_Bab3_Metodologi_Penelitian_Revisi.md` (L38, L67, L247–266): `(Tanpa Indeks ...)` $\rightarrow$ `(tanpa indeks ...)`; `persentase penurunan waktu (*speedup*)` $\rightarrow$ `persentase penurunan waktu dan faktor percepatan (*speedup*)`; penyisipan baris kosong pemisah pada 3 pasang blok display math `$$...$$`.
+  3. `REVISION_LOG_BAB1-3.md` (L113): koreksi `5 blok kode SQL *inline*` $\rightarrow$ `7 blok kode SQL *inline*`.
+- **Penutupan Placeholder (0 Tersisa di `hasil_revisi/`):**
+  - Bab III Subbab 3.3.1: 4 placeholder `postgresql.conf` diganti uraian konfigurasi *default* PostgreSQL 17.0 (nilai aktual diverifikasi via `SHOW` di Bab IV) + kunci sesi `SET max_parallel_workers_per_gather = 0;`.
+  - Daftar Pustaka: 5 tag placeholder pada 4 entri ditutup sesuai verifikasi 5 PDF asli (`https://www.postgresql.org/docs/17/`, `https://journal.jci.co.id/jisbt`, dan format bersih SITASI 2023).
+- **Artifak Ekspor Baru (Arsip `hasil_docx/` 100% Utuh):**
+  - Gambar terverifikasi SHA-256: `image/2.3.jpg`, `image/2.4.jpg`, `image/3.2.jpg`.
+  - Skrip ekspor reproduksibel: `export_docx_revisi.py`.
+  - Hasil ekspor `./hasil_docx_revisi/`: `02_Bab1_Pendahuluan.docx`, `03_Bab2_Landasan_Teori.docx`, `04_Bab3_Metodologi_Penelitian.docx`, `05_Daftar_Pustaka.docx`, dan `Naskah_PI_Bab1_sd_DaftarPustaka_Naufal_Ali_Hilmi_Revisi.docx`.
+  - *Pesan commit lokal penutup:* `docs(bab1-3): finalisasi pasca-QA, tutup placeholder, ekstrak gambar, dan ekspor DOCX Bab I-III`

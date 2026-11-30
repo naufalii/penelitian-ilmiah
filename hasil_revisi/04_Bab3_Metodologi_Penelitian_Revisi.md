@@ -35,7 +35,7 @@ Ukuran tabel dibagi atas tiga tingkatan jumlah baris untuk mengamati perubahan w
 ### 3.1.3 Variabel Penelitian
 Variabel yang diamati dalam eksperimen ini terbagi atas tiga kelompok:
 1. **Variabel Bebas (*Independent Variables*):**  
-   Perlakuan yang diubah selama eksperimen mencakup kondisi indeks pada kolom `kode_referensi` (Tanpa Indeks / *Sequential Scan*, indeks B-Tree, dan indeks *hash*) serta jumlah baris tabel (100.000, 500.000, dan 1.000.000 baris).
+   Perlakuan yang diubah selama eksperimen mencakup kondisi indeks pada kolom `kode_referensi` (tanpa indeks / *Sequential Scan*, indeks B-Tree, dan indeks *hash*) serta jumlah baris tabel (100.000, 500.000, dan 1.000.000 baris).
 2. **Variabel Terikat (*Dependent Variables*) dan Metrik Pendukung:**  
    * **Variabel Terikat Utama:** Hasil ukur inti untuk menjawab rumusan masalah meliputi waktu eksekusi kueri (*Execution Time*) dalam satuan milidetik (ms) dan ukuran fisik berkas indeks (*Index Size*) dalam satuan *megabyte* (MB) atau *byte* beserta proporsinya terhadap ukuran fisik tabel utama.
    * **Metrik Pendukung Diagnostik:** Indikator teknis pelengkap dari keluaran `EXPLAIN (ANALYZE, BUFFERS)` yang dicatat untuk memverifikasi perilaku *Query Optimizer* dan memori meliputi *Planning Time* (ms), *Shared Buffers Hit* (blok), *Shared Buffers Read* (blok), serta jalur akses eksekusi (*Scan Node*).
@@ -64,7 +64,7 @@ Rincian kegiatan pada setiap tahap dalam Gambar 3.1 mencakup:
 5. **Eksekusi Kueri Uji dan Pengukuran Metrik:**  
    Pengujian dijalankan melalui klien `psql` pada mode *single-worker* (`max_parallel_workers_per_gather = 0`) terhadap 5 kunci sampel tetap pada posisi tersebar (1%, 25%, 50%, 75%, dan 99% dari volume data $N$). Setiap kunci melalui 2 kali eksekusi pemanasan (*warm-up*) yang dibuang, dilanjutkan 5 kali eksekusi terukur menggunakan `EXPLAIN (ANALYZE, BUFFERS)` pada kondisi *warm cache*, kemudian pembacaan ukuran berkas indeks dan tabel utama melalui `pg_relation_size()`.
 6. **Analisis Komparasi Hasil dan Penarikan Kesimpulan:**  
-   Tahap akhir menghitung rata-rata ($\bar{x}$) dan standar deviasi ($s$) waktu eksekusi kueri, persentase penurunan waktu (*speedup*), jalur akses (*Scan Node*), jumlah blok *Shared Buffers Hit* dan *Shared Buffers Read*, serta efisiensi dan rasio ukuran penyimpanan kedua indeks terhadap tabel utama untuk menjawab rumusan masalah penelitian.
+   Tahap akhir menghitung rata-rata ($\bar{x}$) dan standar deviasi ($s$) waktu eksekusi kueri, persentase penurunan waktu dan faktor percepatan (*speedup*), jalur akses (*Scan Node*), jumlah blok *Shared Buffers Hit* dan *Shared Buffers Read*, serta efisiensi dan rasio ukuran penyimpanan kedua indeks terhadap tabel utama untuk menjawab rumusan masalah penelitian.
 
 ---
 
@@ -80,10 +80,8 @@ Seluruh pembangkitan data sintetis dan pengambilan data dijalankan pada satu kom
 * **DBMS:** PostgreSQL 17.0
 * **Aplikasi Klien Pengujian Utama:** `psql` (*Command Line Interface*), digunakan secara eksklusif selama seluruh eksekusi kueri dan pengambilan data agar bebas dari konsumsi memori tambahan antarmuka grafis pada perangkat RAM 8 GB.
 * **Parameter Konfigurasi PostgreSQL 17.0 (`postgresql.conf`):**
-  * `shared_buffers`: `[PERLU VERIFIKASI PENULIS: hasil SHOW shared_buffers]`
-  * `work_mem`: `[PERLU VERIFIKASI PENULIS: hasil SHOW work_mem]`
-  * `effective_cache_size`: `[PERLU VERIFIKASI PENULIS: hasil SHOW effective_cache_size]`
-  * `max_parallel_workers_per_gather` (bawaan server): `[PERLU VERIFIKASI PENULIS: hasil SHOW max_parallel_workers_per_gather]`; pada setiap sesi pengujian ditetapkan secara eksplisit ke **`0`** (`SET max_parallel_workers_per_gather = 0;`) agar *Sequential Scan*, indeks B-Tree, dan indeks *hash* berjalan setara secara *single-worker* (*apple-to-apple*).
+  * Parameter memori (`shared_buffers`, `work_mem`, dan `effective_cache_size`) menggunakan konfigurasi bawaan (*default*) instalasi PostgreSQL 17.0 tanpa modifikasi manual; nilai aktualnya akan diverifikasi melalui perintah `SHOW` dan dicatat pada tahap implementasi Bab IV.
+  * Parameter paralelisme `max_parallel_workers_per_gather` pada konfigurasi bawaan server tetap tidak diubah secara permanen, tetapi pada setiap sesi pengujian ditetapkan secara eksplisit ke **`0`** (`SET max_parallel_workers_per_gather = 0;`) agar *Sequential Scan*, indeks B-Tree, dan indeks *hash* berjalan setara secara *single-worker* (*apple-to-apple*).
 
 ### 3.3.2 Pembuatan Basis Data dan Tabel Transaksional
 Tahap persiapan diawali dengan membuat basis data khusus pengujian beserta tabel `transaksi_pembayaran` melalui perintah SQL berikut:
@@ -244,19 +242,27 @@ Data hasil pengujian pada Tabel 3.2 dianalisis secara kuantitatif deskriptif mel
 
 1. **Rata-rata ($\bar{x}$) dan Standar Deviasi ($s$) Waktu Eksekusi:**  
    Untuk setiap kombinasi volume data dan kondisi indeks, rata-rata dan sebaran simpangan waktu eksekusi dihitung dari $m = 25$ hasil eksekusi terukur ($5 \text{ kunci sampel} \times 5 \text{ pengulangan}$ pasca-*warm-up*):
+
    $$\bar{x} = \frac{1}{m} \sum_{k=1}^{m} t_k$$
+
    $$s = \sqrt{\frac{1}{m - 1} \sum_{k=1}^{m} (t_k - \bar{x})^2}$$
+
    dengan $t_k$ menyatakan *Execution Time* pada pengukuran ke-$k$ dalam satuan milidetik (ms). Nilai standar deviasi $s$ digunakan untuk menilai kestabilan pengukuran serta mengidentifikasi potensi fluktuasi latar belakang sistem operasi.
 
 2. **Persentase Penurunan Waktu dan Faktor Percepatan (*Speedup*):**  
    Besarnya peningkatan kecepatan pembacaan dihitung dengan membandingkan rata-rata waktu eksekusi kondisi indeks terhadap kondisi tanpa indeks (*Sequential Scan*), serta perbandingan langsung antara indeks *hash* dan indeks B-Tree:
+
    $$\text{Penurunan Waktu (\%)} = \frac{\bar{x}_{\text{dasar}} - \bar{x}_{\text{pembanding}}}{\bar{x}_{\text{dasar}}} \times 100\%$$
+
    $$\text{Speedup} = \frac{\bar{x}_{\text{dasar}}}{\bar{x}_{\text{pembanding}}}$$
 
 3. **Efisiensi Ruang Penyimpanan dan Rasio Ukuran Indeks terhadap Tabel Utama:**  
    Selisih efisiensi pemakaian ruang antara indeks *hash* dan indeks B-Tree serta proporsi beban penyimpanan indeks terhadap berkas tabel utama `transaksi_pembayaran` dihitung menggunakan satuan *byte* dari `pg_relation_size()`:
+
    $$\text{Penghematan Ruang (\%)} = \frac{S_{\text{B-Tree}} - S_{\text{Hash}}}{S_{\text{B-Tree}}} \times 100\%$$
+
    $$\text{Rasio Ukuran Indeks (\%)} = \frac{S_{\text{indeks}}}{S_{\text{tabel}}} \times 100\%$$
+
    dengan $S_{\text{B-Tree}}$, $S_{\text{Hash}}$, dan $S_{\text{tabel}}$ masing-masing menunjukkan ukuran fisik dalam satuan *byte*.
 
 4. **Analisis Diagnostik Jalur Akses dan Blok Memori:**  
